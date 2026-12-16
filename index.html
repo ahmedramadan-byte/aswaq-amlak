@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aswaq Project Portal</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="A project monitoring portal for a three-souq construction contract, opening on a rotating live war room: whole-project gauges, S-curve and completion countdown, a souq comparison with delay trend, quality and register KPIs, and a detailed screen for each souq, with a site photo slideshow and an Ask the PM assistant. Further pages list the programme look-ahead, site diary, correspondence, drawings, meetings and actions, permits, photos and the project team, with an update page for the engineer's team. Also called a project war room, project dashboard or stakeholder portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070b12;--pn:#0d1420;--ln:#1c2738;--ink:#e6edf6;--mut:#8796ab;--cy:#38d6ff;--pl:#6f86ff;--gr:#2fe39a;--am:#ffb547;--rd:#ff4d5e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:13px/1.4 Inter,system-ui,sans-serif;overflow-x:clip}
+body:not(.scroll){overflow:hidden}
+@media (max-width:1000px),(max-height:560px){body:not(.scroll){overflow:auto}}
+.n{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:600;letter-spacing:.01em}
+.up{color:var(--gr)}.dn{color:var(--rd)}.wn{color:var(--am)}
+#app{--bg:#050b14;--panel:#0b1626;--line:#1d3552;--ink:#f4f7fb;--ink2:#a9b8cc;--ink3:#6f8299;--green:#2ee6a6;--red:#ff5c5c;--amber:#ffa500;--blue:#5b9bf0;
+ --sans:"Segoe UI","Helvetica Neue",Arial,sans-serif;--mono:"DejaVu Sans Mono",Consolas,"SF Mono",Menlo,monospace;
+ --fs-h:clamp(12px,1.6vh,17px);--fs-v:clamp(20px,3.3vh,38px);--fs-s:clamp(11px,1.4vh,15px);--fs-tk:clamp(13px,1.8vh,18px);color-scheme:dark}
+#app *{box-sizing:border-box}
+#app{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);padding-inline:10px;padding-block:8px;overflow:hidden}
+#app{height:100%;max-width:1920px;margin:0 auto;display:flex;flex-direction:column;gap:7px}
+#app .m{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#app .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:clamp(14px,2vh,20px);flex:none}
+#app .top b{letter-spacing:4px}
+#app .live{display:inline-flex;align-items:center;gap:8px;background:#ff3b3b;color:#fff;font-weight:700;padding:2px 12px;border-radius:6px;margin-right:12px;letter-spacing:2px}
+#app .live i{width:11px;height:11px;border-radius:50%;background:#fff;display:inline-block;animation:bl 1s steps(1) infinite}
+#app .trial{display:inline-block;border:1px solid var(--amber);color:var(--amber);border-radius:6px;padding:1px 8px;font-size:var(--fs-s);font-weight:700;letter-spacing:2px;margin-left:10px}
+@keyframes bl{50%{opacity:.25}}
+#app .tabs{display:flex;gap:6px;align-items:center}
+#app .tabs button{font:inherit;font-size:var(--fs-s);background:var(--panel);color:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:3px 12px;cursor:pointer;letter-spacing:1px;position:relative;overflow:hidden}
+#app .tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--blue);background:#0f2340}
+#app .tabs button .tp{position:absolute;left:0;bottom:0;height:2px;background:var(--blue);width:0}
+#app .tabs .pz{padding:3px 9px}
+#app .tk{height:clamp(28px,3.8vh,42px);flex:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;position:relative}
+#app .tk .in{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;white-space:nowrap;font-size:var(--fs-tk);animation:sc 60s linear infinite}
+#app .tk.t2 .in{animation-duration:90s}
+#app .tk span.it{margin-right:44px}
+#app .sy{color:var(--ink2)}
+#app .up{color:var(--green)}
+#app .dn{color:var(--red)}
+#app .am{color:var(--amber)}
+@keyframes sc{to{transform:translateX(-50%)}}
+#app .scr{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px}
+#app .scr[hidden]{display:none}
+#app .scr.fade{animation:fd .6s ease-out}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#app .k{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;flex:none}
+#app .t{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;position:relative;overflow:hidden;min-width:0}
+#app .t .l{font-size:var(--fs-s);color:var(--ink2);letter-spacing:1px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .t .v{font-size:var(--fs-v);font-weight:700;line-height:1.15;white-space:nowrap}
+#app .t .s{font-size:var(--fs-s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .t svg{position:absolute;right:10px;top:34%;width:28%;height:40%}
+#app .new{position:absolute;top:5px;right:8px;font-size:9px;letter-spacing:1px;color:var(--blue);border:1px solid var(--blue);border-radius:4px;padding:0 4px;z-index:6;background:var(--panel)}
+#app .board{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.2fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:7px}
+#app .pn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;display:flex;flex-direction:column;min-width:0;min-height:0;position:relative;overflow:hidden}
+#app h4{margin:0 0 3px;font-size:var(--fs-h);letter-spacing:2px;color:var(--ink2);font-weight:600;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;padding-right:34px}
+#app .gg{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#app .g{display:flex;flex-direction:column;min-height:0;justify-content:center}
+#app .g svg{flex:1 1 0;min-height:0;width:100%;max-height:150px}
+#app .gv{font-size:clamp(15px,2.2vh,24px);font-weight:700;text-align:center;line-height:1.1;flex:none}
+#app .gc{font-size:clamp(10px,1.3vh,13px);color:var(--ink2);text-align:center;flex:none}
+#app .col3{grid-column:3;grid-row:1/3;display:flex;flex-direction:column;gap:7px;min-height:0}
+#app .comp{flex:none}
+#app .comp .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#app .cdate{font-size:clamp(22px,3.8vh,42px);font-weight:700;color:var(--amber);line-height:1.1}
+#app .badge{display:inline-block;border:1px solid var(--amber);color:var(--amber);border-radius:20px;padding:1px 10px;font-size:var(--fs-s);font-weight:700;letter-spacing:1px}
+#app .cvs{font-size:var(--fs-s);color:var(--ink2);margin-top:3px}
+#app .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:5px}
+#app .cd div{background:#071222;border:1px solid var(--line);border-radius:6px;padding:2px 6px;text-align:center}
+#app .cd b{display:block;font-size:clamp(14px,2.2vh,22px)}
+#app .cd span{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:1px}
+#app .ax{fill:var(--ink2);font-size:13px;font-family:var(--mono)}
+#app .sc svg{flex:1 1 0;min-height:0;width:100%}
+#app .pw svg#ecg{flex:0 0 26%;min-height:0;width:100%}
+#app .wf{display:flex;align-items:center;gap:10px;font-size:var(--fs-s)}
+#app .wf span.n{width:38%;color:#d5deea;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .wf .bar{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden;position:relative}
+#app .wf .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:6px}
+#app .wf .bar u{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--blue)}
+#app .wf .pc{width:48px;text-align:right}
+#app .wfs{font-size:clamp(10px,1.25vh,12.5px);color:var(--ink3);margin:1px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app #wf{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
+#app .cam{padding:0;flex:1;min-height:0}
+#app .cam img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#app .cam .hd,#app .cam .ft{position:absolute;left:0;right:0;z-index:5;background:rgba(0,0,0,.6)}
+#app .cam .hd{top:0;height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:var(--fs-h);font-weight:700;letter-spacing:1px;gap:8px}
+#app .cam .hd i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff3b3b;margin-right:8px;animation:bl 1s steps(1) infinite}
+#app .cam .ft{bottom:0;padding:5px 12px 7px}
+#app .cam .cap{font-size:var(--fs-s);color:var(--amber);font-weight:600;margin-bottom:5px}
+#app .cam .pb{height:4px;background:var(--line);border-radius:3px}
+#app .cam .pb i{display:block;height:100%;width:0;background:var(--green);border-radius:3px}
+#app .cam .new{top:38px}
+#app .note{font-size:clamp(9px,1.1vh,11px);color:var(--ink3);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+#app :focus-visible{outline:2px solid var(--amber)}
+#app .site #site{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:4px}
+#app .sr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;border-bottom:1px solid var(--line);padding-bottom:4px}
+#app .sr:last-child{border-bottom:0}
+#app .sr .sl{font-size:var(--fs-s);color:var(--ink2);text-transform:uppercase;letter-spacing:1px}
+#app .sr .sv{font-size:clamp(18px,2.8vh,30px);font-weight:700;text-align:right}
+#app .sr .ss{grid-column:1/-1;font-size:clamp(10px,1.25vh,12.5px);color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .chips{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#app .chips div{background:#071222;border:1px solid var(--line);border-radius:6px;padding:2px 4px;text-align:center;min-width:0}
+#app .chips b{display:block;font-size:clamp(13px,2vh,20px)}
+#app .chips span{display:block;font-size:clamp(8px,1.05vh,10.5px);color:var(--ink3);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .pend{color:var(--ink3)}
+#app .spark{display:flex;align-items:flex-end;gap:2px;height:22px;grid-column:1/-1}
+#app .spark i{flex:1;background:var(--blue);border-radius:2px 2px 0 0;min-height:2px}
+#app .spark i.x{background:var(--line)}
+#app .spark i.tt{background:var(--green)}
+#app .board3{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:7px}
+#app .rc{display:flex;flex-direction:column;gap:7px;min-height:0;min-width:0}
+#app .rc svg{flex:1 1 0;min-height:0;width:100%}
+#app .fh,#app .fr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.5fr) minmax(0,.95fr) minmax(0,.9fr);gap:10px;align-items:center}
+#app .fh{font-size:clamp(9px,1.1vh,11px);color:var(--ink3);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--line);padding-bottom:3px;flex:none}
+#app .fh span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .sw{display:inline-block;width:12px;height:3px;vertical-align:middle;margin:0 2px}
+#app #fr{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
+#app .fr{border-bottom:1px solid #12263f;padding:3px 0;flex:1;min-height:0}
+#app .fr:last-child{border-bottom:0}
+#app .fr .nm{min-width:0}
+#app .fr .nm b{display:block;font-size:var(--fs-s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .fr .nm span{font-size:clamp(10px,1.2vh,12px);color:var(--ink3)}
+#app .fr .nm i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+#app .fr svg{width:100%;height:100%;max-height:70px;min-height:0;display:block}
+#app .pa{display:flex;flex-direction:column;gap:3px;font-size:clamp(10px,1.2vh,12px)}
+#app .pa div{display:flex;align-items:center;gap:6px}
+#app .pa em{font-style:normal;width:14px;color:var(--ink3)}
+#app .pa .bar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+#app .pa .bar i{display:block;height:100%;width:0;transition:width 1.3s ease-out;border-radius:4px}
+#app .pa b{width:44px;text-align:right}
+#app .fn{text-align:right;font-size:clamp(10px,1.2vh,12.5px);min-width:0}
+#app .fn b{display:block;font-size:var(--fs-s)}
+#app .mv{width:100%;border-collapse:collapse;font-size:clamp(10.5px,1.3vh,13px);flex:1}
+#app .mv th{color:var(--ink3);font-weight:600;text-transform:uppercase;font-size:clamp(9px,1.1vh,11px);letter-spacing:.5px;text-align:right;padding:3px 6px;border-bottom:1px solid var(--line)}
+#app .mv th:first-child,#app .mv td:first-child{text-align:left}
+#app .mv td{padding:3px 6px;border-bottom:1px solid #12263f;text-align:right;white-space:nowrap}
+#app .mv tr:last-child td{border-bottom:0;font-weight:700}
+#app /* screen 3 */
+.board2{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:7px}
+#app .stk{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--line);flex:none;margin:4px 0 2px}
+#app .stk i{display:block;height:100%;transition:width 1.4s ease-out;width:0}
+#app .lg{display:flex;gap:14px;font-size:var(--fs-s);color:var(--ink2);flex:none;flex-wrap:wrap}
+#app .lg b{font-size:clamp(15px,2.2vh,22px);color:var(--ink);margin-right:4px}
+#app .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+#app .lst{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-evenly;font-size:clamp(10.5px,1.3vh,13px);margin-top:3px}
+#app .lst div{display:flex;gap:8px;align-items:center;border-bottom:1px solid #12263f;padding:1px 0;min-width:0}
+#app .lst div:last-child{border-bottom:0}
+#app .lst .c{width:76px;flex:none;color:var(--ink2)}
+#app .lst .d{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d5deea}
+#app .pill{flex:none;font-size:10px;font-weight:700;border-radius:10px;padding:0 7px;border:1px solid}
+#app .pill.D{color:var(--red);border-color:var(--red)}
+#app .pill.C{color:var(--amber);border-color:var(--amber)}
+#app .pill.B{color:var(--green);border-color:var(--green)}
+#app .pill.N{color:var(--ink3);border-color:var(--ink3)}
+#app .sub{font-size:clamp(10px,1.2vh,12px);color:var(--ink3);flex:none;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+#app .cnt{display:flex;align-items:baseline;gap:8px;flex:none}
+#app .cnt b{font-size:clamp(20px,3vh,34px);color:var(--amber)}
+#app .cnt span{font-size:var(--fs-s);color:var(--ink2)}
+#app .vb{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
+#app .mini4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;flex:1;min-height:0}
+#app .mini4 div{background:#071222;border:1px solid var(--line);border-radius:6px;padding:3px 8px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+#app .mini4 b{font-size:clamp(17px,2.6vh,28px)}
+#app .mini4 span{font-size:clamp(9px,1.15vh,11.5px);color:var(--ink3);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .await{border:1px dashed var(--amber);color:var(--amber);border-radius:6px;padding:4px 10px;font-size:var(--fs-s);flex:none;margin:3px 0 5px}
+#app .srcl{font-size:clamp(9px,1.05vh,10.5px);color:var(--ink3);flex:none;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .hb{display:flex;align-items:flex-end;gap:4px;flex:1;min-height:0;padding-top:4px}
+#app .hb div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+#app .hb i{width:100%;background:var(--blue);border-radius:3px 3px 0 0;transition:height 1.2s ease-out;height:0}
+#app .hb div.x i{background:transparent;border:1px dashed var(--line);border-bottom:0}
+#app .hb div.tt i{background:var(--green)}
+#app .hb span{font-size:10px;color:var(--ink3);font-family:var(--mono)}
+#app .hb em{font-style:normal;font-size:10px;color:var(--ink2);font-family:var(--mono)}
+@media (max-width:1000px),(max-height:560px){#app{overflow:auto}
+#app,#app .scr{height:auto}
+#app .board3{grid-template-columns:1fr}
+#app .fr{min-height:80px}
+#app .rc .pn{min-height:300px}
+#app .board,#app .board2{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+#app .col3{grid-column:1/-1;grid-row:auto}
+#app .pn{min-height:260px;grid-column:auto!important;grid-row:auto!important}
+#app .comp{min-height:0}
+#app .cam{min-height:320px}
+#app .k{grid-template-columns:repeat(3,minmax(0,1fr))}
+#app .note{white-space:normal}}
+@media (max-width:620px){#app .board,#app .board2{grid-template-columns:1fr}
+#app .k{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .t svg{display:none}}
+@media (prefers-reduced-motion:reduce){#app .tk .in,#app .live i,#app .cam .hd i{animation:none}
+#app .scr.fade{animation:none}}
+
+/* Aswaq additions on top of the Khaldiya War Room layout */
+html{background:#050b14}
+body{background:#050b14}
+#app{height:calc(100vh - 42px);max-width:none;margin:0;display:flex}
+@media (max-width:1000px),(max-height:560px){#app{height:auto}}
+#app .top{gap:10px;flex-wrap:nowrap}
+@media (max-width:1200px){#app .top{flex-wrap:wrap}}
+#app .ttl{display:flex;align-items:center;white-space:nowrap;min-width:0;flex:1 1 auto;overflow:hidden}
+#app .ttl #upd{overflow:hidden;text-overflow:ellipsis;min-width:0;margin-left:6px;color:var(--ink2);font-size:.85em}
+#app .ttl b{flex:none}
+#app .ttl .live{flex:none}
+#app .tabs,#app .ck{flex:none}
+@media (max-width:1600px){#app .tabs button{padding:3px 8px;letter-spacing:.5px}#app .lgo{display:none!important}}
+#app .lgo{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:5px;padding:2px 8px;margin-right:12px}
+#app .lgo img{height:20px;width:auto;display:block}
+#app .lgo img+img{height:24px}
+#app .tabs{flex-wrap:wrap}
+#app .tabs .sep{width:1px;height:20px;background:var(--line);margin:0 2px}
+#app .tabs .sq{font-weight:700;color:var(--c)}
+#app .tabs .sq[aria-selected="true"]{border-color:var(--c);background:#0f2340;color:var(--ink)}
+#app .tabs .sq .tp{background:var(--c)}
+#app .tabs .smp{color:var(--amber);border-color:var(--amber)}
+#app .tabs .smp[aria-pressed="true"]{background:#3a2a0b}
+#app .ck{color:var(--green);white-space:nowrap}#app .ck #day{color:var(--ink2)}
+#app .smpb{flex:none;text-align:center;background:#3a2a0b;border:1px dashed var(--amber);color:var(--amber);font-size:var(--fs-s);letter-spacing:2px;border-radius:6px;padding:2px}
+#app .hs{letter-spacing:0;text-transform:none;color:var(--ink3)}
+#app .cam .ph{position:absolute;inset:0;overflow:hidden;background:#071222}
+#app .cam .ph img,#app .cam .ph video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity}
+#app .cam .ph video{opacity:1}
+#app .cam .ph svg{position:absolute;inset:0;width:100%;height:100%}
+#app .cam.drag{outline:2px dashed var(--amber);outline-offset:-4px}
+#app .cam .dz{position:absolute;left:12px;right:12px;top:42px;z-index:6;font-size:var(--fs-s);color:var(--amber);background:rgba(5,11,20,.8);border:1px dashed var(--amber);border-radius:6px;padding:4px 8px;display:none}
+#app .cam.drag .dz,#app .cam:hover .dz.on{display:block}
+#app .lst .c{width:auto;min-width:52px}
+#app .pill.A{color:var(--green);border-color:var(--green)}
+#app .wf .bar i.na{background:transparent}
+#app .wf .pc.na{color:var(--ink3)}
+#app .sqs .pn h4 .dot{margin-right:8px}
+#app #qtk{flex:0 0 28%;min-height:0;width:100%}
+#app .k .t .dot{margin-right:6px}
+#app .t.cl{cursor:pointer}#app .t.cl:hover{border-color:var(--blue)}
+#app .fr{cursor:pointer}#app .fr:hover{background:#0d1d33}
+/* Ask the PM */
+.askb{position:fixed;right:14px;bottom:62px;z-index:20;font:700 13px "Segoe UI",Arial,sans-serif;letter-spacing:1.5px;color:#04121c;background:#38d6ff;border:0;border-radius:22px;padding:9px 16px;cursor:pointer;box-shadow:0 4px 18px #0008}
+.askb span{background:#04121c;color:#38d6ff;border-radius:10px;padding:1px 6px;margin-left:6px;font-size:11px}
+.askp{position:fixed;right:14px;bottom:110px;z-index:21;width:min(440px,calc(100vw - 28px));max-height:min(70vh,640px);display:flex;flex-direction:column;gap:8px;background:#0b1626;border:1px solid #38d6ff;border-radius:10px;padding:12px 14px;color:#f4f7fb;font:14px "Segoe UI",Arial,sans-serif;box-shadow:0 10px 40px #000a}
+.askp[hidden]{display:none}
+.askp .ah{display:flex;justify-content:space-between;align-items:center;letter-spacing:2px}
+.askp .ah button{background:none;border:0;color:#a9b8cc;font-size:16px;cursor:pointer;min-width:32px;min-height:32px}
+.askp .as{margin:0;color:#a9b8cc;font-size:12.5px}
+.askp .qc{display:flex;flex-wrap:wrap;gap:6px}
+.askp .qc button{font:inherit;font-size:12.5px;background:#071222;color:#d5deea;border:1px solid #1d3552;border-radius:14px;padding:4px 10px;cursor:pointer}
+.askp .qc button:hover{border-color:#38d6ff}
+.askp form{display:flex;gap:6px}
+.askp input{flex:1;font:16px "Segoe UI",Arial,sans-serif;color:#f4f7fb;background:#071222;border:1px solid #1d3552;border-radius:6px;padding:8px 10px}
+.askp form button{font:600 14px "Segoe UI",Arial,sans-serif;background:#38d6ff;color:#04121c;border:0;border-radius:6px;padding:0 16px;cursor:pointer}
+.askp .ans{white-space:pre-wrap;overflow:auto;min-height:0;font-size:13.5px;line-height:1.45;color:#d5deea;background:#071222;border:1px solid #1d3552;border-radius:6px;padding:8px 10px}
+.askp .ans:empty{display:none}
+.askp .ans.ai{border-color:#2ee6a6}
+body.scroll .askb{bottom:16px}
+body:not(.scroll) .askb{display:none}
+body:not(.scroll) .askp{top:96px;bottom:auto}
+#app .tabs .ak{color:#04121c;background:#38d6ff;border-color:#38d6ff;font-weight:700}
+#app #qwf .wf{flex:1;min-height:0}
+#app #qwf .n small{color:var(--ink3);margin-left:8px;font-size:.85em}
+#app #qwf{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
+
+</style>
+<link rel="stylesheet" href="portal.css?v=bbd2a3f0">
+</head>
+<body>
+<nav id="nav" aria-label="Portal pages"></nav>
+<div id="app" class="wrv">
+ <div class="top">
+  <span class="ttl"><span class="live"><i></i>LIVE</span><span class="lgo"><img src="img/amlak.png" alt="Amlak"><img src="img/meb.png" alt="Millet Engineering Bureau"></span><b>ASWAQ WAR ROOM</b><span id="upd"></span></span>
+  <span class="tabs" role="tablist" aria-label="War Room screens">
+   <button role="tab" id="tb0" aria-selected="true">1 · PROJECT<span class="tp"></span></button>
+   <button role="tab" id="tb1" aria-selected="false">2 · SOUQS &amp; DELAY<span class="tp"></span></button>
+   <button role="tab" id="tb2" aria-selected="false">3 · QUALITY &amp; REGISTERS<span class="tp"></span></button>
+   <span class="sep" aria-hidden="true"></span>
+   <button role="tab" id="tb3" aria-selected="false" class="sq" style="--c:#5b9bf0">SAE<span class="tp"></span></button>
+   <button role="tab" id="tb4" aria-selected="false" class="sq" style="--c:#b18cf0">SJR<span class="tp"></span></button>
+   <button role="tab" id="tb5" aria-selected="false" class="sq" style="--c:#2ee6a6">UBK<span class="tp"></span></button>
+   <button class="pz" id="pz" aria-label="Pause auto-rotate" title="Pause / resume auto-rotate">❚❚</button>
+   <button class="ak" id="askT" aria-controls="askP" title="Ask the PM assistant">ASK PM</button>
+   <button class="smp" id="smp" hidden title="Editors: preview the layout with sample figures">SAMPLE</button>
+  </span>
+  <span class="m ck"><span id="day"></span> <span id="ck"></span></span>
+ </div>
+ <div class="smpb" id="smpb" hidden>SAMPLE FIGURES · NOT PROJECT DATA · FOR LAYOUT REVIEW ONLY</div>
+ <div class="tk"><div class="in m" id="t1"></div></div>
+
+ <!-- SCREEN 1 · PROJECT -->
+ <section class="scr" id="s0" role="tabpanel" aria-labelledby="tb0">
+ <div class="k" id="kp"></div>
+ <div class="board">
+  <div class="pn" style="grid-column:1;grid-row:1"><h4>Progress speedometer &middot; SPI dial</h4><div class="gg">
+   <div class="g"><svg id="spd" viewBox="0 0 260 180" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Actual progress speedometer"></svg><div class="gv m" id="spdv"></div><div class="gc" id="spdc"></div></div>
+   <div class="g"><svg id="spi" viewBox="0 0 260 180" preserveAspectRatio="xMidYMid meet" role="img" aria-label="SPI dial"></svg><div class="gv m" id="spiv"></div><div class="gc" id="spic"></div></div></div></div>
+  <div class="pn site" style="grid-column:1;grid-row:2"><span class="new">DAILY</span><h4>Site today <span id="sasof" class="hs"></span></h4><div id="site"></div></div>
+  <div class="pn sc" style="grid-column:2;grid-row:1"><span class="new">LIVE</span><h4>S-curve &middot; programme B-0 vs actual</h4><svg id="g" viewBox="0 0 760 330" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Project S-curve"></svg></div>
+  <div class="pn pw" style="grid-column:2;grid-row:2"><h4>Project pulse &middot; souqs % complete</h4><svg id="ecg" viewBox="0 0 560 130" preserveAspectRatio="none" aria-hidden="true"></svg><div id="wf"></div></div>
+  <div class="col3">
+   <div class="pn comp"><h4>Anticipated completion</h4><div class="row"><div class="cdate m" id="fcd"></div><span class="badge" id="fcb"></span></div><div class="cvs" id="fcv"></div>
+    <div class="cd"><div><b class="m" id="c1">&mdash;</b><span>days</span></div><div><b class="m" id="c2">&mdash;</b><span>hours</span></div><div><b class="m" id="c3">&mdash;</b><span>min</span></div><div><b class="m" id="c4">&mdash;</b><span>sec</span></div></div></div>
+   <div class="pn cam" id="cam"><div class="hd"><span><i></i><span id="camt">SITE</span></span><span class="m" id="pc" style="color:var(--green)"></span></div><span class="new" id="camn">AUTO CAPTIONS</span><div class="ph" id="ph"></div><div class="ft"><div class="cap" id="cap"></div><div class="pb"><i id="pb"></i></div></div></div>
+  </div>
+ </div>
+ </section>
+
+ <!-- SCREEN 2 · SOUQS & DELAY TREND -->
+ <section class="scr" id="s1" role="tabpanel" aria-labelledby="tb1" hidden>
+ <div class="k" id="kpf"></div>
+ <div class="board3">
+  <div class="pn"><span class="new">LIVE</span><h4>Planned vs actual &middot; by souq</h4>
+   <div class="fh"><span>Souq · B-0 window</span><span>S-curve · planned <i class="sw" style="background:var(--blue)"></i> actual <i class="sw" style="background:var(--green)"></i></span><span>% at data date</span><span>Finish · vs completion</span></div>
+   <div id="fr"></div><div class="srcl" id="frsrc"></div></div>
+  <div class="rc">
+   <div class="pn" style="flex:1.25"><span class="new">TREND</span><h4>Delay trend &amp; SPI &middot; update by update</h4><svg id="tr" viewBox="0 0 620 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Delay and SPI trend by progress update"></svg><div class="srcl" id="trn" style="white-space:normal;color:var(--ink2)"></div></div>
+   <div class="pn" style="flex:1"><h4>Finish movement &middot; programme B-0 vs current forecast</h4><table class="mv" id="mv"></table></div>
+  </div>
+ </div>
+ </section>
+
+ <!-- SCREEN 3 · QUALITY & REGISTERS -->
+ <section class="scr" id="s2" role="tabpanel" aria-labelledby="tb2" hidden>
+ <div class="k" id="kp2"></div>
+ <div class="board2">
+  <div class="pn"><h4>Inspections &amp; quality</h4><div class="stk" id="wbar"></div><div class="lg" id="wlg"></div><div class="mini4" id="iq4"></div><div class="srcl" id="iqsrc"></div></div>
+  <div class="pn"><h4>Document submittals &amp; review</h4><div class="stk" id="sbar"></div><div class="lg" id="slg"></div><div class="cnt"><b class="m" id="avr"></b><span id="avrt"></span></div><div class="sub">RFIs</div><div class="mini4" id="rf4"></div></div>
+  <div class="pn"><h4>Correspondence &amp; actions</h4><div class="lg" id="clg"></div><div class="sub">Open actions</div><div class="lst" id="oa"></div><div class="srcl" id="casrc"></div></div>
+  <div class="pn"><h4>Authority approvals &amp; permits</h4><div class="lg" id="aulg"></div><div class="lst" id="au"></div><div class="srcl" id="ausrc"></div></div>
+  <div class="pn"><h4>HSE &amp; daily reporting</h4><div class="lg" id="hlg"></div><div class="sub" id="mpt">Manpower reported</div><div class="hb" id="mp"></div><div class="srcl" id="hsrc"></div></div>
+  <div class="pn"><h4>IFC drawings &middot; issued for construction</h4><div class="lg" id="iflg"></div><div class="vb" id="ifb"></div><div class="srcl" id="ifsrc"></div></div>
+ </div>
+ </section>
+
+ <!-- SCREENS 4-6 · SOUQ SUB-PROJECT -->
+ <section class="scr sqs" id="s3" role="tabpanel" hidden>
+ <div class="k" id="qk"></div>
+ <div class="board">
+  <div class="pn" style="grid-column:1;grid-row:1"><h4><span class="dot" id="qdot"></span><span id="qgt">Souq</span> &middot; progress &amp; SPI</h4><div class="gg">
+   <div class="g"><svg id="qspd" viewBox="0 0 260 180" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Souq progress speedometer"></svg><div class="gv m" id="qspdv"></div><div class="gc" id="qspdc"></div></div>
+   <div class="g"><svg id="qspi" viewBox="0 0 260 180" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Souq SPI dial"></svg><div class="gv m" id="qspiv"></div><div class="gc" id="qspic"></div></div></div></div>
+  <div class="pn" style="grid-column:1;grid-row:2"><h4>Next 14 days &middot; permits</h4><div class="lst" id="qla"></div><div class="sub">Permits &amp; authority status</div><div class="lst" id="qpm" style="flex:none"></div></div>
+  <div class="pn sc" style="grid-column:2;grid-row:1"><span class="new">SUB-PROJECT</span><h4 id="qsch">S-curve</h4><svg id="qg" viewBox="0 0 760 330" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Souq S-curve"></svg></div>
+  <div class="pn pw" style="grid-column:2;grid-row:2"><h4>Variance pulse &middot; work packages % complete</h4><svg id="qtk" viewBox="0 0 560 130" preserveAspectRatio="none" role="img" aria-label="Variance trend, actual minus planned, by update"></svg><div id="qwf"></div></div>
+  <div class="col3">
+   <div class="pn comp"><h4 id="qch">Souq completion</h4><div class="row"><div class="cdate m" id="qfcd"></div><span class="badge" id="qfcb"></span></div><div class="cvs" id="qfcv"></div>
+    <div class="cd"><div><b class="m" id="q1">&mdash;</b><span>days</span></div><div><b class="m" id="q2">&mdash;</b><span>hours</span></div><div><b class="m" id="q3">&mdash;</b><span>min</span></div><div><b class="m" id="q4">&mdash;</b><span>sec</span></div></div></div>
+   <div class="pn cam" id="qcam"><div class="hd"><span><i></i><span id="qcamt">SITE</span></span><span class="m" id="qpc" style="color:var(--green)"></span></div><div class="ph" id="qph"></div><div class="ft"><div class="cap" id="qcap"></div><div class="pb"><i id="qpb"></i></div></div></div>
+  </div>
+ </div>
+ </section>
+
+ <div class="tk t2"><div class="in m" id="t2"></div></div>
+ <div class="note" id="note"></div>
+</div>
+<button type="button" class="askb" id="askB" aria-haspopup="dialog" aria-controls="askP">ASK THE PM <span>AI</span></button>
+<aside class="askp wrv" id="askP" role="dialog" aria-label="Ask the PM" hidden>
+ <div class="ah"><b>ASK THE PM</b><button type="button" id="askX" aria-label="Close">✕</button></div>
+ <p class="as" id="askSub">Quick answers from the portal data.</p>
+ <div class="qc" id="qchips"></div>
+ <form id="askF"><input id="askQ" maxlength="400" placeholder="Ask about progress, delays, permits, letters…" aria-label="Question for the PM assistant"><button>Ask</button></form>
+ <div class="ans" id="ans" aria-live="polite"></div>
+</aside>
+
+<main>
+<section class="pg" id="pg-programme" hidden></section>
+<section class="pg" id="pg-site-diary" hidden></section>
+<section class="pg" id="pg-correspondence" hidden></section>
+<section class="pg" id="pg-drawings" hidden></section>
+<section class="pg" id="pg-meetings" hidden></section>
+<section class="pg" id="pg-permits" hidden></section>
+<section class="pg" id="pg-photos" hidden></section>
+<section class="pg" id="pg-team" hidden></section>
+<section class="pg" id="pg-update" hidden></section>
+<p class="pg" style="padding-top:0;color:var(--mut);font-size:12px">For information only. Not a notice, instruction, approval or determination under the Contract.</p>
+</main>
+<script>window.__STATIC="15-Dec-2026"</script>
+<script src="portal.js?v=32c30f49"></script>
+<script src="board.js?v=8eafcd9c"></script>
+</body>
+</html>

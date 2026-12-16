@@ -1,0 +1,464 @@
+{
+ "updated": "14-Dec-2026",
+ "_help": "Edit this file to update the portal. progress: dataDate (YYYY-MM-DD), actual (%), spi, startedA, forecast (YYYY-MM-DD), ref, history [{d,v}]. news: [{date,text}]. diary: [{date,manpower,manpowerPlan,inspections,inspApproved,inspPending,subA,subB,subC,subReview,subOverdue,weather,notes}]. photos: [{file:'photos/name.jpg',souq,date,caption}]. kpis: {asOf, wir:{total,approved,comments,rejected,pending}, sub:{total,A,B,C,UR,overdue,avgReview}, rfi:{total,closed,open,overdue,avgResponse}, ncr:{total,closed,open}, hse:{manhours,lti,incidents,nearMiss,safe}}. progress may also carry SAE, SJR, UBK (actual %), fc:{SAE:'YYYY-MM-DD',...} souq forecasts, startedQ:{SAE:n,...}, pk:{SAE:{'Demolition works':%,...}}; history entries may carry SAE, SJR, UBK. video: {file:'vid/name.mp4',caption,date}. registers: letters/transmittals/meetings/actions/permits, each {asOf, rows:[[...]]}.",
+ "progress": null,
+ "news": [],
+ "diary": [],
+ "photos": [],
+ "registers": {
+  "letters": {
+   "asOf": "Project file copy, 14-Dec-2026 (to be refreshed from the issued-letters folder)",
+   "rows": [
+    [
+     "COR-009",
+     "In",
+     "SSC/ASF/M.E-002",
+     "29-Nov-2026",
+     "SSC",
+     "MEB",
+     "Programme B-0 submitted under PC 8.3",
+     "Programme",
+     "8.3",
+     "Under Engineer's review"
+    ],
+    [
+     "COR-008",
+     "In",
+     "PD/LET/202611/005",
+     "29-Nov-2026",
+     "Amlak",
+     "SSC / MEB",
+     "Possession of SAE, SJR, UBK from 1-Dec-2026; Commencement Date 13-Dec-2026",
+     "Instruction",
+     "8.1, 2.1",
+     "Received"
+    ],
+    [
+     "COR-007",
+     "In",
+     "PD/LET/202611/004",
+     "—",
+     "Amlak",
+     "MEB / SSC",
+     "Communication protocol",
+     "General",
+     "1.3",
+     "Received"
+    ],
+    [
+     "COR-006",
+     "Out",
+     "MEB/Post/Amlak/26-004",
+     "06-Dec-2026",
+     "MEB",
+     "SSC",
+     "Issue of IFC drawings, transmittal IFC-001 Rev01 (251 sheets)",
+     "Transmittal",
+     "1.9",
+     "Rev01 prepared"
+    ],
+    [
+     "COR-005",
+     "Out",
+     "MEB/Post/Amlak/26-003",
+     "30-Nov-2026",
+     "MEB",
+     "SSC",
+     "Site Possession Certificate SPC-01",
+     "Certificate",
+     "2.1",
+     "Rev02 prepared"
+    ],
+    [
+     "COR-004",
+     "Out",
+     "MEB/Post/Amlak/26-002",
+     "06-Dec-2026",
+     "MEB",
+     "SSC",
+     "Letter of Commencement (13-Dec-2026)",
+     "Instruction",
+     "8.1",
+     "Rev04 prepared"
+    ],
+    [
+     "COR-003",
+     "Out",
+     "MEB/Post/Amlak/26-001",
+     "26-Nov-2026",
+     "MEB",
+     "Amlak",
+     "Engineer's Representative appointment under SC 3.2",
+     "Notice",
+     "3.2",
+     "Issued"
+    ],
+    [
+     "COR-002",
+     "In",
+     "SSC/ASF/AMLAK/MIAE-001",
+     "26-Nov-2026",
+     "SSC",
+     "MEB / Amlak",
+     "Site facilities layouts",
+     "Submittal",
+     "4.13",
+     "Open"
+    ],
+    [
+     "COR-001",
+     "In",
+     "EXO/077/2026",
+     "17-Nov-2026",
+     "Amlak",
+     "SSC",
+     "Letter of Award",
+     "Contract",
+     "1.1.1.3",
+     "Closed"
+    ]
+   ]
+  },
+  "transmittals": {
+   "asOf": "IFC drawing register Rev01, 06-Dec-2026",
+   "rows": [
+    [
+     "IFC-001",
+     "Rev01",
+     "06-Dec-2026",
+     "MEB/Post/Amlak/26-004",
+     "251",
+     "Architectural, structural, electrical/ELV, mechanical/plumbing/FF/LPG, survey",
+     "Prepared"
+    ]
+   ]
+  },
+  "meetings": {
+   "asOf": "MoM register, 14-Dec-2026",
+   "rows": [
+    [
+     "KOM-01",
+     "Kick-off / pre-contract",
+     "25-Nov-2026",
+     "Amlak meeting room",
+     "Rev06 issued 25-Nov-2026",
+     "Comments closed 02-Dec-2026"
+    ]
+   ]
+  },
+  "actions": {
+   "asOf": "Action tracker as at 30-Nov-2026",
+   "rows": [
+    [
+     "ACT-048",
+     "KOM-01",
+     "Issue draft contract to Contractor for review",
+     "Amlak",
+     "02-Dec-2026",
+     "Open"
+    ],
+    [
+     "ACT-049",
+     "KOM-01",
+     "Issue final IFC drawings",
+     "MEB",
+     "03-Dec-2026",
+     "IFC-001 Rev01 prepared 06-Dec"
+    ],
+    [
+     "ACT-050",
+     "KOM-01",
+     "Baseline programme (resource and cost loaded), cash flow, H&S plan",
+     "SSC",
+     "02-Dec-2026",
+     "B-0 received 29-Nov"
+    ],
+    [
+     "ACT-051",
+     "KOM-01",
+     "Site layout / site office plan",
+     "SSC",
+     "TBC",
+     "Received 26-Nov, under review"
+    ],
+    [
+     "ACT-052",
+     "KOM-01",
+     "Process and confirm insurances",
+     "SSC",
+     "13-Dec-2026",
+     "Open"
+    ],
+    [
+     "ACT-053",
+     "KOM-01",
+     "Performance bond (and APG if applicable)",
+     "SSC",
+     "27-Dec-2026",
+     "Open"
+    ],
+    [
+     "ACT-054",
+     "KOM-01",
+     "Share building / demolition permits and wayleaves with Contractor",
+     "Amlak",
+     "w/e 26-Nov-2026",
+     "Open"
+    ],
+    [
+     "ACT-017",
+     "KOM-01",
+     "Agree authority liaison split (Amlak / MEB / Contractor)",
+     "Amlak / MEB / SSC",
+     "TBC",
+     "Open"
+    ],
+    [
+     "ACT-056",
+     "KOM-01",
+     "Briefing on templates, change forms and PC / PS procedure",
+     "Amlak",
+     "TBC",
+     "Open"
+    ],
+    [
+     "ACT-057",
+     "KOM-01",
+     "Document-server access for stakeholders",
+     "Amlak",
+     "TBC",
+     "Open"
+    ],
+    [
+     "ACT-058",
+     "KOM-01",
+     "Digital signboard artwork",
+     "SSC",
+     "TBC",
+     "Open"
+    ],
+    [
+     "ACT-060",
+     "KOM-01",
+     "Utilities relocation, DPS clearances, trial holes",
+     "SSC",
+     "Before works",
+     "Open"
+    ],
+    [
+     "ACT-061",
+     "KOM-01",
+     "Early submittals for long-lead items; waterproofing method statement",
+     "SSC",
+     "TBC",
+     "Open"
+    ],
+    [
+     "ACT-062",
+     "KOM-01",
+     "Daily logs; monthly report by the 5th; IPC by the 25th",
+     "SSC / All",
+     "Monthly",
+     "Open"
+    ],
+    [
+     "ACT-064",
+     "KOM-01",
+     "Share communication protocol / document control procedure",
+     "Amlak",
+     "TBC",
+     "Open"
+    ],
+    [
+     "ACT-065",
+     "KOM-01",
+     "Share change-management procedure",
+     "Amlak",
+     "TBC",
+     "Open"
+    ]
+   ]
+  },
+  "permits": {
+   "asOf": "Authority tracker Nov-2026, updated 14-Dec-2026",
+   "rows": [
+    [
+     "SAE",
+     "UPDA planning approval",
+     "UPDA",
+     "PLA/0158/2026",
+     "19-Apr-2026",
+     "",
+     "ok",
+     "Approved"
+    ],
+    [
+     "SAE",
+     "Building permit",
+     "Municipality",
+     "NC/1244/2026",
+     "13-Aug-2026",
+     "2027-08-13",
+     "ok",
+     "Issued; audit cleared 04-Oct-2026"
+    ],
+    [
+     "SAE",
+     "Demolition permit",
+     "Municipality",
+     "—",
+     "24-Sep-2026",
+     "",
+     "ok",
+     "Issued"
+    ],
+    [
+     "SAE",
+     "CPO wayleave",
+     "CPO",
+     "CPO/23/2026",
+     "21-Apr-2026",
+     "2026-12-31",
+     "pd",
+     "Cleared; issue awaited, validity extended to end-Dec"
+    ],
+    [
+     "SAE",
+     "EWA meter removal",
+     "EWA",
+     "S20261101333",
+     "",
+     "",
+     "ok",
+     "Meters removed; service pipes in plot remain"
+    ],
+    [
+     "SAE",
+     "MoW parking NOC",
+     "MoW",
+     "USW/26/2026",
+     "",
+     "",
+     "ok",
+     "Issued"
+    ],
+    [
+     "SJR",
+     "UPDA planning approval",
+     "UPDA",
+     "PLA/0963/2025",
+     "26-Jan-2026",
+     "2028-01-26",
+     "ok",
+     "Approved"
+    ],
+    [
+     "SJR",
+     "Building permit",
+     "Municipality",
+     "NC/533/2026",
+     "12-Aug-2026",
+     "2027-08-12",
+     "ok",
+     "Issued; audit cleared 16-Sep-2026"
+    ],
+    [
+     "SJR",
+     "Demolition permit",
+     "Municipality",
+     "DP/384/2026",
+     "07-Sep-2026",
+     "2027-09-07",
+     "ok",
+     "Issued"
+    ],
+    [
+     "SJR",
+     "CPO wayleave",
+     "CPO",
+     "CPO/90/2026",
+     "",
+     "",
+     "rd",
+     "Pending WDD; reminder sent 26-Nov-2026"
+    ],
+    [
+     "SJR",
+     "EWA meter removal",
+     "EWA",
+     "S20261101195",
+     "",
+     "",
+     "pd",
+     "Water meter removed; electricity in process"
+    ],
+    [
+     "UBK",
+     "UPDA planning approval",
+     "UPDA",
+     "PLA/0274/2026",
+     "30-Apr-2026",
+     "",
+     "ok",
+     "Approved"
+    ],
+    [
+     "UBK",
+     "Building permit",
+     "Municipality",
+     "NC/1220/2026",
+     "12-Aug-2026",
+     "2027-08-12",
+     "ok",
+     "Issued; audit cleared 16-Sep-2026"
+    ],
+    [
+     "UBK",
+     "Demolition permit",
+     "Municipality",
+     "DP/387/2026",
+     "09-Sep-2026",
+     "2027-09-09",
+     "ok",
+     "Issued"
+    ],
+    [
+     "UBK",
+     "CPO wayleave",
+     "CPO",
+     "CPO/91/2026",
+     "01-Nov-2026",
+     "",
+     "ok",
+     "Cleared"
+    ],
+    [
+     "UBK",
+     "EWA meter removal",
+     "EWA",
+     "S20261101334",
+     "25-Nov-2026",
+     "",
+     "ok",
+     "Water and electricity meters removed"
+    ],
+    [
+     "UBK",
+     "MoW parking NOC",
+     "MoW",
+     "USW/59/2026",
+     "",
+     "",
+     "ok",
+     "Issued"
+    ]
+   ]
+  }
+ },
+ "kpis": null,
+ "video": {
+  "file": "vid/site.mp4",
+  "caption": "Pre-construction condition · SAE · SJR · UBK",
+  "date": "2026-12-08"
+ }
+}
