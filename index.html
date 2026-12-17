@@ -257,6 +257,52 @@ body:not(.scroll) .askp{top:96px;bottom:auto}
 #app #qwf .wf{flex:1;min-height:0}
 #app #qwf .n small{color:var(--ink3);margin-left:8px;font-size:.85em}
 #app #qwf{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
+/* ---------- TERMINAL screen (trading-terminal style) ---------- */
+#app .tabs .tm{color:#ffd23f;border-color:#6b5a16;font-weight:700}
+#app .tabs .tm[aria-selected="true"]{background:#2a2306;border-color:#ffd23f;color:#ffd23f}
+#app .tabs .tm .tp{background:#ffd23f}
+#app .trm{gap:0}
+#app .tg{flex:1;min-height:0;display:grid;gap:5px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);
+ grid-template-areas:"a b b c" "d e f c" "g e f h"}
+#app .tp1{grid-area:a}#app .tp2{grid-area:b}#app .tp3{grid-area:c}#app .tp4{grid-area:d}#app .tp5{grid-area:e}#app .tp6{grid-area:f}#app .tp7{grid-area:g}#app .tp8{grid-area:h}
+#app .tq{background:#060d18;border:1px solid #17304d;border-radius:3px;padding:4px 8px 6px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;font-family:var(--mono);position:relative}
+#app .tq::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 3px)}
+#app .th{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:clamp(9px,1.15vh,11.5px);letter-spacing:1px;color:#8fb3d9;border-bottom:1px solid #17304d;padding-bottom:3px;margin-bottom:4px;white-space:nowrap;flex:none}
+#app .th b{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#app .th span{color:#ffd23f;flex:none}
+#app .th .lv{color:#fff;background:#d62f2f;border-radius:2px;padding:0 5px;font-size:9px;letter-spacing:1px;animation:bl 1.4s steps(1) infinite}
+#app #tqs{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
+#app .big{font-size:clamp(28px,5.2vh,58px);font-weight:700;color:#2ee6a6;line-height:1;text-shadow:0 0 18px #2ee6a655}
+#app .big.na{color:#ffd23f;text-shadow:0 0 18px #ffd23f44}
+#app .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 10px;font-size:clamp(9px,1.15vh,11.5px)}
+#app .kv span{color:#5d7a99;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#app .kv b{display:block;color:#e8f1fb;font-size:clamp(11px,1.6vh,16px)}
+#app .tsub{font-size:clamp(9px,1.1vh,11px);color:#5d7a99}
+#app #osc,#app #tsc{flex:1;min-height:0;width:100%}
+#app .tl{display:flex;gap:14px;font-size:clamp(9px,1.1vh,11px);color:#8fb3d9;flex:none;flex-wrap:wrap}#app .tl i{display:inline-block;width:10px;height:3px;margin-right:4px;vertical-align:middle}
+#app .lg2{flex:1;min-height:0;overflow:hidden;font-size:clamp(9.5px,1.2vh,12px);line-height:1.5}
+#app .lg2 div{display:grid;grid-template-columns:44px 70px minmax(0,1fr);gap:6px;white-space:nowrap;border-bottom:1px solid #0e2036}
+#app .lg2 div span:nth-child(1){color:#5d7a99}#app .lg2 div span:nth-child(3){overflow:hidden;text-overflow:ellipsis;color:#cfe0f2}
+#app .lg2 .k-let{color:#5b9bf0}#app .lg2 .k-act{color:#ffd23f}#app .lg2 .k-act.od{color:#ff5c5c}#app .lg2 .k-new{color:#2ee6a6}#app .lg2 .k-prm{color:#ff9f40}#app .lg2 .k-prg{color:#b18cf0}#app .lg2 .k-mtg{color:#3fd0e0}
+#app .hm{flex:1;min-height:0;display:grid;gap:1px;font-size:clamp(8px,1vh,10px);color:#5d7a99}
+#app .hm i{display:block;border-radius:1px;min-height:0}
+#app .hm i.now{outline:1px solid #ffd23f;outline-offset:-1px}
+#app .hm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1;align-self:center}
+#app .ctr{background:radial-gradient(ellipse at 50% 55%,#0d2238 0,#060d18 70%)}
+#app #net{flex:1;min-height:0;width:100%;display:block}
+#app .nlg{position:absolute;left:10px;bottom:8px;font-size:clamp(9px,1.1vh,11px);color:#8fb3d9;line-height:1.5;background:#060d18cc;padding:3px 6px;border:1px solid #17304d}
+#app .ob{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:3px;font-size:clamp(9.5px,1.2vh,12px)}
+#app .ob div{display:grid;grid-template-columns:58px 52px 36px minmax(0,1fr) 40px;gap:6px;align-items:center;border:1px solid #17304d;border-left:3px solid var(--c,#5b9bf0);background:#081424;padding:2px 6px;white-space:nowrap}
+#app .ob div b{font-size:.85em;border-radius:2px;padding:0 4px;text-align:center;color:#04121c;background:#2ee6a6}
+#app .ob div b.cr{background:#ff5c5c;color:#fff}#app .ob div b.ru{background:#5b9bf0}
+#app .ob div span{overflow:hidden;text-overflow:ellipsis}#app .ob div em{font-style:normal;color:#5d7a99;text-align:right}
+#app #sqm{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:4px;font-size:clamp(9.5px,1.2vh,12px)}
+#app .sm{display:grid;grid-template-columns:40px minmax(0,1fr) 92px;gap:8px;align-items:center}
+#app .sm .bb{height:14px;background:#0e2036;position:relative;border-radius:2px;overflow:hidden}
+#app .sm .bb i{position:absolute;top:0;bottom:0;left:0}#app .sm .bb u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#ffd23f}
+#app .sm em{font-style:normal;text-align:right;color:#8fb3d9}
+@media (max-width:1000px),(max-height:560px){#app .tg{grid-template-columns:1fr 1fr;grid-template-rows:auto;grid-template-areas:"a a" "b b" "e e" "c f" "d g" "h h"}#app .tq{min-height:260px}#app .ctr{min-height:380px}}
+@media (max-width:620px){#app .tg{grid-template-columns:1fr;grid-template-areas:"a" "b" "e" "c" "f" "d" "g" "h"}}
+#app .ox{fill:#5d7a99;font-size:10px;font-family:var(--mono)}
 
 </style>
 <link rel="stylesheet" href="portal.css?v=bbd2a3f0">
@@ -267,6 +313,7 @@ body:not(.scroll) .askp{top:96px;bottom:auto}
  <div class="top">
   <span class="ttl"><span class="live"><i></i>LIVE</span><span class="lgo"><img src="img/amlak.png" alt="Amlak"><img src="img/meb.png" alt="Millet Engineering Bureau"></span><b>ASWAQ WAR ROOM</b><span id="upd"></span></span>
   <span class="tabs" role="tablist" aria-label="War Room screens">
+   <button role="tab" id="tb6" aria-selected="false" class="tm">◉ TERMINAL<span class="tp"></span></button>
    <button role="tab" id="tb0" aria-selected="true">1 · PROJECT<span class="tp"></span></button>
    <button role="tab" id="tb1" aria-selected="false">2 · SOUQS &amp; DELAY<span class="tp"></span></button>
    <button role="tab" id="tb2" aria-selected="false">3 · QUALITY &amp; REGISTERS<span class="tp"></span></button>
@@ -283,8 +330,23 @@ body:not(.scroll) .askp{top:96px;bottom:auto}
  <div class="smpb" id="smpb" hidden>SAMPLE FIGURES · NOT PROJECT DATA · FOR LAYOUT REVIEW ONLY</div>
  <div class="tk"><div class="in m" id="t1"></div></div>
 
+
+ <!-- SCREEN 0 · TERMINAL -->
+ <section class="scr trm" id="s4" role="tabpanel" aria-labelledby="tb6" hidden>
+ <div class="tg">
+  <div class="tp1 tq"><div class="th"><b>■ PROJECT // ASW0061</b><span class="lv">LIVE</span></div><div id="tqs"></div></div>
+  <div class="tp2 tq"><div class="th"><b>■ PROGRESS EDGE OSCILLATOR · PLANNED VELOCITY &amp; VARIANCE</b><span id="osl"></span></div><svg id="osc" viewBox="0 0 900 260" preserveAspectRatio="none" role="img" aria-label="Planned weekly progress by souq with actual variance"></svg><div class="tl" id="osk"></div></div>
+  <div class="tp3 tq"><div class="th"><b>■ DECISION TRACE · PROJECT LOG</b><span class="lv">LIVE</span></div><div class="lg2" id="dlog"></div></div>
+  <div class="tp4 tq"><div class="th"><b>■ WORKLOAD HEAT-MAP · SOUQ × PACKAGE × MONTH</b><span id="hml"></span></div><div class="hm" id="hm"></div></div>
+  <div class="tp5 tq ctr"><div class="th"><b>■ ACTIVITY NETWORK · B-0 TORUS</b><span id="nnl"></span></div><canvas id="net" aria-label="Rotating network of the 228 programme activities, coloured by souq, critical activities highlighted" role="img"></canvas><div class="nlg" id="nlg"></div></div>
+  <div class="tp6 tq"><div class="th"><b>■ LIVE ACTIVITY BOOK · NEXT 30 DAYS</b><span id="obl"></span></div><div class="ob" id="ob"></div></div>
+  <div class="tp7 tq"><div class="th"><b>■ SOUQ METRICS · PLAN / ACTUAL / CRIT</b><span class="lv">B-0</span></div><div id="sqm"></div></div>
+  <div class="tp8 tq"><div class="th"><b>■ S-CURVE · ASK CURVE</b><span id="scl"></span></div><svg id="tsc" viewBox="0 0 420 200" preserveAspectRatio="none" role="img" aria-label="Project S-curve"></svg></div>
+ </div>
+ </section>
+
  <!-- SCREEN 1 · PROJECT -->
- <section class="scr" id="s0" role="tabpanel" aria-labelledby="tb0">
+ <section class="scr" id="s0" role="tabpanel" aria-labelledby="tb0" hidden>
  <div class="k" id="kp"></div>
  <div class="board">
   <div class="pn" style="grid-column:1;grid-row:1"><h4>Progress speedometer &middot; SPI dial</h4><div class="gg">
@@ -372,6 +434,6 @@ body:not(.scroll) .askp{top:96px;bottom:auto}
 </main>
 <script>window.__STATIC="15-Dec-2026"</script>
 <script src="portal.js?v=32c30f49"></script>
-<script src="board.js?v=8eafcd9c"></script>
+<script src="board.js?v=b25ea1b4"></script>
 </body>
 </html>
