@@ -338,9 +338,9 @@ body:not(.scroll) .askp{top:96px;bottom:auto}
   <div class="tp2 tq"><div class="th"><b>■ PROGRESS EDGE OSCILLATOR · PLANNED VELOCITY &amp; VARIANCE</b><span id="osl"></span></div><svg id="osc" viewBox="0 0 900 260" preserveAspectRatio="none" role="img" aria-label="Planned weekly progress by souq with actual variance"></svg><div class="tl" id="osk"></div></div>
   <div class="tp3 tq"><div class="th"><b>■ DECISION TRACE · PROJECT LOG</b><span class="lv">LIVE</span></div><div class="lg2" id="dlog"></div></div>
   <div class="tp4 tq"><div class="th"><b>■ WORKLOAD HEAT-MAP · SOUQ × PACKAGE × MONTH</b><span id="hml"></span></div><div class="hm" id="hm"></div></div>
-  <div class="tp5 tq ctr"><div class="th"><b>■ ACTIVITY NETWORK · B-0 TORUS</b><span id="nnl"></span></div><canvas id="net" aria-label="Rotating network of the 228 programme activities, coloured by souq, critical activities highlighted" role="img"></canvas><div class="nlg" id="nlg"></div></div>
+  <div class="tp5 tq ctr"><div class="th"><b>■ ACTIVITY NETWORK · REV-02 TORUS</b><span id="nnl"></span></div><canvas id="net" aria-label="Rotating network of the baseline programme activities, coloured by souq, critical activities highlighted" role="img"></canvas><div class="nlg" id="nlg"></div></div>
   <div class="tp6 tq"><div class="th"><b>■ LIVE ACTIVITY BOOK · NEXT 30 DAYS</b><span id="obl"></span></div><div class="ob" id="ob"></div></div>
-  <div class="tp7 tq"><div class="th"><b>■ SOUQ METRICS · PLAN / ACTUAL / CRIT</b><span class="lv">B-0</span></div><div id="sqm"></div></div>
+  <div class="tp7 tq"><div class="th"><b>■ SOUQ METRICS · PLAN / ACTUAL / CRIT</b><span class="lv">REV-02</span></div><div id="sqm"></div></div>
   <div class="tp8 tq"><div class="th"><b>■ S-CURVE · ASK CURVE</b><span id="scl"></span></div><svg id="tsc" viewBox="0 0 420 200" preserveAspectRatio="none" role="img" aria-label="Project S-curve"></svg></div>
  </div>
  </section>
@@ -353,7 +353,7 @@ body:not(.scroll) .askp{top:96px;bottom:auto}
    <div class="g"><svg id="spd" viewBox="0 0 260 180" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Actual progress speedometer"></svg><div class="gv m" id="spdv"></div><div class="gc" id="spdc"></div></div>
    <div class="g"><svg id="spi" viewBox="0 0 260 180" preserveAspectRatio="xMidYMid meet" role="img" aria-label="SPI dial"></svg><div class="gv m" id="spiv"></div><div class="gc" id="spic"></div></div></div></div>
   <div class="pn site" style="grid-column:1;grid-row:2"><span class="new">DAILY</span><h4>Site today <span id="sasof" class="hs"></span></h4><div id="site"></div></div>
-  <div class="pn sc" style="grid-column:2;grid-row:1"><span class="new">LIVE</span><h4>S-curve &middot; programme B-0 vs actual</h4><svg id="g" viewBox="0 0 760 330" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Project S-curve"></svg></div>
+  <div class="pn sc" style="grid-column:2;grid-row:1"><span class="new">LIVE</span><h4>S-curve &middot; baseline Rev-02 vs actual</h4><svg id="g" viewBox="0 0 760 330" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Project S-curve"></svg></div>
   <div class="pn pw" style="grid-column:2;grid-row:2"><h4>Project pulse &middot; souqs % complete</h4><svg id="ecg" viewBox="0 0 560 130" preserveAspectRatio="none" aria-hidden="true"></svg><div id="wf"></div></div>
   <div class="col3">
    <div class="pn comp"><h4>Anticipated completion</h4><div class="row"><div class="cdate m" id="fcd"></div><span class="badge" id="fcb"></span></div><div class="cvs" id="fcv"></div>
@@ -368,11 +368,11 @@ body:not(.scroll) .askp{top:96px;bottom:auto}
  <div class="k" id="kpf"></div>
  <div class="board3">
   <div class="pn"><span class="new">LIVE</span><h4>Planned vs actual &middot; by souq</h4>
-   <div class="fh"><span>Souq · B-0 window</span><span>S-curve · planned <i class="sw" style="background:var(--blue)"></i> actual <i class="sw" style="background:var(--green)"></i></span><span>% at data date</span><span>Finish · vs completion</span></div>
+   <div class="fh"><span>Souq · Rev-02 window</span><span>S-curve · planned <i class="sw" style="background:var(--blue)"></i> actual <i class="sw" style="background:var(--green)"></i></span><span>% at data date</span><span>Finish · vs completion</span></div>
    <div id="fr"></div><div class="srcl" id="frsrc"></div></div>
   <div class="rc">
    <div class="pn" style="flex:1.25"><span class="new">TREND</span><h4>Delay trend &amp; SPI &middot; update by update</h4><svg id="tr" viewBox="0 0 620 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Delay and SPI trend by progress update"></svg><div class="srcl" id="trn" style="white-space:normal;color:var(--ink2)"></div></div>
-   <div class="pn" style="flex:1"><h4>Finish movement &middot; programme B-0 vs current forecast</h4><table class="mv" id="mv"></table></div>
+   <div class="pn" style="flex:1"><h4>Finish movement &middot; baseline Rev-02 vs current forecast</h4><table class="mv" id="mv"></table></div>
   </div>
  </div>
  </section>
@@ -432,8 +432,8 @@ body:not(.scroll) .askp{top:96px;bottom:auto}
 <section class="pg" id="pg-update" hidden></section>
 <p class="pg" style="padding-top:0;color:var(--mut);font-size:12px">For information only. Not a notice, instruction, approval or determination under the Contract.</p>
 </main>
-<script>window.__STATIC="15-Dec-2026"</script>
-<script src="portal.js?v=32c30f49"></script>
-<script src="board.js?v=b25ea1b4"></script>
+<script>window.__STATIC="27-Dec-2026"</script>
+<script src="portal.js?v=d49eee79"></script>
+<script src="board.js?v=a1a4cf01"></script>
 </body>
 </html>
