@@ -370,13 +370,13 @@ function tapes(){const s=stat('ALL'),dn=days(W.start,today())+1;$('day').textCon
 /* ---------- render all, rotation ---------- */
 function renderAll(){tapes();rT();netLegend();r0();r1();r2();r3(curQ);$('smpb').hidden=!SAMPLE;}
 renderAll();
-const NSCR=7,ROT=35,ORD=[6,0,1,2,3,4,5],tb=[...Array(NSCR)].map((_,i)=>$('tb'+i)),tp=tb.map(b=>b.querySelector('.tp'));let cur=0,paused=RM,t0=performance.now();
+const NSCR=7,ROT=35,ORD=[0,1,2,3,4,5],tb=[...Array(NSCR)].map((_,i)=>$('tb'+i)),tp=tb.map(b=>b.querySelector('.tp'));let cur=0,paused=RM,t0=performance.now();
 function show(i){cur=i;const sc=i==6?4:i<3?i:3;for(let j=0;j<5;j++){const s=$('s'+j);s.hidden=j!==sc;s.classList.toggle('fade',j===sc);}
  tb.forEach((b,j)=>b.setAttribute('aria-selected',j===i));$('s3').setAttribute('aria-labelledby','tb'+Math.max(3,i));t0=performance.now();
  if(i===0&&run0)run0();else if(i===1&&run1)run1();else if(i===2&&run2)run2();else if(i>=3&&i<6){r3(KEYS[i-3]);run3&&run3();}else if(i==6)rT();}
 tb.forEach((b,i)=>b.onclick=()=>show(i));
 $('app').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)show(+t.dataset.go)});
-document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||$('app').style.display=='none')return;const n=+e.key;if(e.key==='0')show(6);else if(n>=1&&n<=6)show(n-1);if(e.key===' '){e.preventDefault();$('pz').click();}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||$('app').style.display=='none')return;const n=+e.key;if(n>=1&&n<=6)show(n-1);if(e.key===' '){e.preventDefault();$('pz').click();}});
 $('pz').onclick=()=>{paused=!paused;$('pz').textContent=paused?'▶':'❚❚';t0=performance.now();};
 if(RM)$('pz').textContent='▶';
 /* ECG pulse on screen 1 */
@@ -384,14 +384,14 @@ const beat=p=>{p=p-Math.floor(p);if(p<.1)return Math.sin(p/.1*PI)*10;if(p<.16)re
 const ep=el('path',{fill:'none',stroke:'#2ee6a6','stroke-width':3,'stroke-linejoin':'round'},$('ecg')),ed=el('circle',{r:6,fill:'#fff'},$('ecg'));
 {let d='';for(let x=0;x<=560;x+=3)d+=(x?'L':'M')+x+','+(100-beat(x/140)*.85).toFixed(1);ep.setAttribute('d',d);ep.setAttribute('stroke-dasharray','520 40');}
 function frame(ts){if($('app').style.display!='none'){
- const k=paused?0:(ts-t0)/1000/ROT;tp.forEach((p,j)=>p.style.width=j===cur?Math.min(100,k*100)+'%':'0');if(!paused&&k>=1)show(ORD[(ORD.indexOf(cur)+1)%NSCR]);
+ const k=paused?0:(ts-t0)/1000/ROT;tp.forEach((p,j)=>p.style.width=j===cur?Math.min(100,k*100)+'%':'0');if(!paused&&k>=1)show(ORD[(ORD.indexOf(cur)+1)%ORD.length]);
  const hx=(ts/1000%4)/4*560;ep.setAttribute('stroke-dashoffset',-(hx+40));ed.setAttribute('cx',hx);ed.setAttribute('cy',100-beat(hx/140)*.85);
  const rr=(ts/1000%2)/2;document.querySelectorAll('#app .ring').forEach(r=>{r.setAttribute('r',7+20*rr);r.setAttribute('stroke-opacity',1-rr)});
  camFrame('',ts);camFrame('q',ts);if(cur==6)netDraw(ts);}
  requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 setInterval(()=>{$('ck').textContent=new Date().toLocaleTimeString('en-GB',{hour12:false,timeZone:'Asia/Bahrain'});const s=stat('ALL');countdown(['c1','c2','c3','c4'],s.fc);countdown(['q1','q2','q3','q4'],stat(curQ).fc)},1000);
-show(6);
+show(0);
 
 /* ---------- sample toggle (editors) ---------- */
 $('smp').addEventListener('click',()=>{SAMPLE=!SAMPLE;NET.nodes=null;$('smp').setAttribute('aria-pressed',SAMPLE);renderAll();show(cur)});
