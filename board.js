@@ -111,7 +111,7 @@ function camFill(pre,souq){const box=$(pre+'ph');if(!box)return;
  const vs=v?(v.file&&/^vid\/[\w.-]+$/.test(v.file)?v.file:(v.id?'/_blob/'+encodeURIComponent(v.id):null)):null;
  if(vs&&!/^image\//.test(v.type||'')){st.kind='video';title.textContent='SITE · VIDEO';$(pre+'cap').textContent=(v.caption||'Site')+(v.date?' · '+fd(v.date):'');
   box.innerHTML=`<video src="${esc(vs)}" autoplay muted loop playsinline></video>`;const vv=box.querySelector('video');vv.muted=true;const pp=vv.play();if(pp&&pp.catch)pp.catch(()=>{});
-  vv.addEventListener('error',()=>{CAMS[pre]=null;VIDEO=null;W.video.file='';camHolder(pre,souq)});return}
+  vv.addEventListener('error',()=>{if(!vv.isConnected)return;CAMS[pre]=null;VIDEO=null;W.video.file='';camHolder(pre,souq)});return}
  camHolder(pre,souq);}
 function camHolder(pre,souq){const box=$(pre+'ph'),st=CAMS[pre]||(CAMS[pre]={});st.kind='none';$(pre+'camt').textContent=(souq?souq+' ':'')+'SITE · AWAITING PHOTOS';
  const Q=souq?[SQ[souq]]:W.souqs;
