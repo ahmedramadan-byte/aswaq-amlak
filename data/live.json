@@ -2,8 +2,30 @@
  "updated": "28-Dec-2026",
  "_help": "Edit this file to update the portal. progress: dataDate (YYYY-MM-DD), actual (%), spi, startedA, forecast (YYYY-MM-DD), ref, history [{d,v}]. news: [{date,text}]. diary: [{date,manpower,manpowerPlan,inspections,inspApproved,inspPending,subA,subB,subC,subReview,subOverdue,weather,notes}]. photos: [{file:'photos/name.jpg',souq,date,caption}]. kpis: {asOf, wir:{total,approved,comments,rejected,pending}, sub:{total,A,B,C,UR,overdue,avgReview}, rfi:{total,closed,open,overdue,avgResponse}, ncr:{total,closed,open}, hse:{manhours,lti,incidents,nearMiss,safe}}. progress may also carry SAE, SJR, UBK (actual %), fc:{SAE:'YYYY-MM-DD',...} souq forecasts, startedQ:{SAE:n,...}, pk:{SAE:{'Demolition works':%,...}}; history entries may carry SAE, SJR, UBK. video: {file:'vid/name.mp4',caption,date}. registers: letters/transmittals/meetings/actions/permits, each {asOf, rows:[[...]]}.",
  "progress": null,
- "news": [],
- "diary": [],
+ "news": [
+  {
+   "date": "2026-12-28",
+   "text": "Fencing completed at all three sites (SAE, SJR, UBK)."
+  },
+  {
+   "date": "2026-12-28",
+   "text": "Rolling shutters, distribution boards and light fittings removed and ready for handover to Amlak."
+  },
+  {
+   "date": "2026-12-28",
+   "text": "SAE: manual removal of the roofing in progress; site office works in progress."
+  }
+ ],
+ "diary": [
+  {
+   "date": "2026-12-28",
+   "manpower": 24,
+   "mpSAE": 16,
+   "mpSJR": 6,
+   "mpUBK": 2,
+   "notes": "Manpower SAE 16, SJR 6, UBK 2. Fencing completed at all three sites. Rolling shutters, distribution boards and light fittings removed and ready for handover. Manual roof removal in progress at SAE. Site office works in progress at SAE."
+  }
+ ],
  "photos": [],
  "registers": {
   "letters": {
