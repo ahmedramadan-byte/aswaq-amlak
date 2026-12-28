@@ -53,8 +53,25 @@ function rDiary(){
  ${d.notes?`<p class="lead">${esc(d.notes)}</p>`:''}
  <h3>Submittals by status</h3><section class="kd">${[['A',d.subA],['B',d.subB],['C',d.subC],['Under review',d.subReview],['Overdue',d.subOverdue]].map(k=>`<div><span>${k[0]}</span><b>${n(k[1])}</b></div>`).join('')}</section>
  <h3>History</h3>${tbl(['Date','Manpower','Plan','Inspections','Approved','Pending','Notes'],L.map(x=>`<tr><td>${fD(x.date)}</td><td>${n(x.manpower)}</td><td>${n(x.manpowerPlan)}</td><td>${n(x.inspections)}</td><td>${n(x.inspApproved)}</td><td>${n(x.inspPending)}</td><td>${esc(x.notes||'')}</td></tr>`))}`
- :`<div class="empty">No daily figures yet. They appear here once the first site diary entry is saved on the Update page.</div>`);
+ :`<div class="empty">No daily figures yet. They appear here once the first site diary entry is saved on the Update page.</div>`)+'<h3>Site photo log</h3><div id="dpl"></div>';
+ rDPL();
 }
+/* site photo log: dated photos playing as a slow-zoom slideshow */
+const phSrc=p=>p.file?(/^photos\/[\w.-]+$/.test(p.file)?p.file:''):/^\/_blob\//.test(p.url||'')?p.url:(p.id?'/_blob/'+p.id:'');
+let dplT=null;
+function rDPL(){const box=$('dpl');if(!box)return;if(dplT){clearInterval(dplT);dplT=null}
+ const L=PH.filter(p=>phSrc(p)).slice().sort((a,b)=>(a.date||'')<(b.date||'')?-1:1);
+ if(!L.length){box.innerHTML='<div class="empty">No site photos yet. Dated site photos will play here as a slow-zoom slideshow, with a log by date below it.</div>';return}
+ const days={};L.forEach(p=>{const k=p.date||'Undated';(days[k]=days[k]||[]).push(p)});
+ box.innerHTML=`<div class="dpl" aria-label="Site photo slideshow">${L.map((p,i)=>`<img src="${esc(phSrc(p))}" alt="${esc(p.caption||'Site photo')}" class="${i?'':'on'}">`).join('')}<div class="dcap"><b id="dpc"></b><span id="dpn"></span></div></div>
+ <div class="dlog">${Object.keys(days).sort().reverse().map(k=>`<section><h4>${k=='Undated'?k:fD(k)} <small>${days[k].length} photo${days[k].length>1?'s':''}</small></h4><div class="dth">${days[k].map(p=>`<figure data-i="${L.indexOf(p)}"><img src="${esc(phSrc(p))}" alt="${esc(p.caption||'Site photo')}" loading="lazy"><figcaption>${esc(p.souq||'')}${p.souq&&p.caption?' · ':''}${esc(p.caption||'')}</figcaption></figure>`).join('')}</div></section>`).join('')}</div>`;
+ const im=[...box.querySelectorAll('.dpl img')];let i=0;
+ const cap=()=>{const p=L[i];$('dpc').textContent=(p.souq?p.souq+' · ':'')+(p.date?fD(p.date):'')+(p.caption?' · '+p.caption:'');$('dpn').textContent=(i+1)+' / '+L.length};
+ const go=j=>{im[i].classList.remove('on');i=(j+L.length)%L.length;void im[i].offsetWidth;im[i].classList.add('on');cap()};cap();
+ if(L.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)dplT=setInterval(()=>{if(!$('pg-site-diary').hidden)go(i+1)},7000);
+ box.querySelectorAll('.dth figure').forEach(f=>f.addEventListener('click',()=>{go(+f.dataset.i);box.scrollIntoView({behavior:'smooth',block:'start'})}));
+}
+
 /* ---------- Correspondence ---------- */
 function rLetters(){
  const L=R.letters,f=($('lf')&&$('lf').value)||'all';
@@ -95,6 +112,7 @@ function rPhotos(){
  $('pg-photos').innerHTML=head('Photos & video',STATIC?'Site record.':'Site record. Photos are added from the Update page.')+
  `<div class="gal"><figure class="vid"><video src="vid/site.mp4" controls muted playsinline preload="metadata"></video><figcaption>Pre-construction condition video, 7 to 8 Dec 2026 · SAE, SJR, UBK</figcaption></figure>${L.map(p=>`<figure><img src="${p.file?(/^photos\/[\w.-]+$/.test(p.file)?esc(p.file):''):/^\/_blob\//.test(p.url||'')?esc(p.url):'/_blob/'+esc(p.id)}" alt="${esc(p.caption||'Site photo')}" loading="lazy"><figcaption>${esc(p.souq||'')}${p.souq?' · ':''}${fD(p.date)}${p.caption?' · '+esc(p.caption):''}</figcaption></figure>`).join('')}</div>`+
  (L.length?'':'<p class="mut">No site photos uploaded yet.</p>');
+ rDPL();
 }
 /* ---------- Team ---------- */
 function rTeam(){

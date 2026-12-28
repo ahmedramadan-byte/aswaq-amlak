@@ -87,3 +87,16 @@ body.scroll{height:auto}
 .pn.drag .view .dz{display:grid}
 @media(max-width:1300px){.kts{grid-template-columns:repeat(3,minmax(0,1fr))}.mkt{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.kts,.mkt{grid-template-columns:1fr}.ask form{flex-direction:column}}
+
+/* site photo log */
+.dpl{position:relative;aspect-ratio:16/9;max-height:62vh;width:100%;overflow:hidden;border-radius:10px;background:#05080d;border:1px solid var(--ln)}
+.dpl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
+.dpl img.on{opacity:1;animation:dkb 8s linear forwards}
+@keyframes dkb{from{transform:scale(1.04) translate(1%,0)}to{transform:scale(1.16) translate(-2%,-1%)}}
+@media (prefers-reduced-motion:reduce){.dpl img.on{animation:none}}
+.dcap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:12px;padding:28px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:14px}
+.dcap span{color:var(--mut)}
+.dlog section{margin-top:18px}.dlog h4{margin:0 0 8px;font-size:15px}.dlog h4 small{color:var(--mut);font-weight:400;margin-left:6px}
+.dth{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.dth figure{margin:0;cursor:pointer}.dth img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:1px solid var(--ln)}
+.dth figcaption{font-size:12px;color:var(--mut);margin-top:4px}
