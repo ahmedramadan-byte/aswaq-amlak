@@ -7,8 +7,164 @@
  "photos": [],
  "registers": {
   "letters": {
-   "asOf": "Project file copy, 14-Dec-2026 (to be refreshed from the issued-letters folder)",
+   "asOf": "Project e-mails to 28-Dec-2026 (issued-letters folder to be checked)",
    "rows": [
+    [
+     "COR-022",
+     "In",
+     "E-mail",
+     "27-Dec-2026",
+     "Amlak",
+     "MEB",
+     "Share permit-stamped drawings and Civil Defence approvals with the Contractor",
+     "Instruction",
+     "2.2",
+     "Replied 28-Dec-2026: shared with the Contractor"
+    ],
+    [
+     "COR-021",
+     "Out",
+     "E-mail",
+     "27-Dec-2026",
+     "MEB",
+     "SSC",
+     "Baseline programme Rev-02 issued",
+     "Programme",
+     "8.3",
+     "Issued; formal consent follows the Employer's approval"
+    ],
+    [
+     "COR-020",
+     "In",
+     "E-mail",
+     "27-Dec-2026",
+     "SSC",
+     "MEB",
+     "Revised baseline programme Rev-01 submitted",
+     "Programme",
+     "8.3",
+     "Reviewed 27-Dec-2026"
+    ],
+    [
+     "COR-019",
+     "In",
+     "SSC/ASF/ME-011",
+     "24-Dec-2026",
+     "SSC",
+     "MEB",
+     "Cleared wayleave CPO/23/2026: customer request for DPS clearance",
+     "Request",
+     "—",
+     "Received"
+    ],
+    [
+     "COR-018",
+     "In",
+     "SSC/ASF/ME-010",
+     "24-Dec-2026",
+     "SSC",
+     "MEB",
+     "Stamped IFC drawings: two hard-copy sets delivered",
+     "Transmittal",
+     "1.9",
+     "Received"
+    ],
+    [
+     "COR-017",
+     "Out",
+     "E-mail",
+     "22-Dec-2026",
+     "MEB",
+     "SSC / Amlak",
+     "MEB electronically stamped IFC construction drawings",
+     "Transmittal",
+     "1.9",
+     "Issued"
+    ],
+    [
+     "COR-016",
+     "Out",
+     "E-mail",
+     "20-Dec-2026",
+     "MEB",
+     "SSC",
+     "Request for revised baseline programme by 21-Dec-2026 (reminders 22-Dec and 27-Dec)",
+     "Programme",
+     "8.3",
+     "Closed: received 27-Dec-2026"
+    ],
+    [
+     "COR-015",
+     "Out",
+     "E-mail",
+     "15-Dec-2026",
+     "MEB",
+     "SSC",
+     "Cleared wayleave CPO/23/2026 (SAE) with 7 utility services drawings",
+     "Transmittal",
+     "2.2",
+     "Issued"
+    ],
+    [
+     "COR-014",
+     "In",
+     "PD/19ARP/CI/2612/008",
+     "14-Dec-2026",
+     "Amlak",
+     "MEB",
+     "Client Instruction: EI No. 1, IFC drawings",
+     "Instruction",
+     "3.3",
+     "Received; EI No. 1 in preparation"
+    ],
+    [
+     "COR-013",
+     "In",
+     "SSC/ASF/ME-009",
+     "14-Dec-2026",
+     "SSC",
+     "MEB",
+     "Site inspection request and MEB QA/QC formats",
+     "Request",
+     "—",
+     "Replied 15-Dec-2026; joint inspection 15-Dec-2026"
+    ],
+    [
+     "COR-012",
+     "In",
+     "SSC/ASF/AMLAK/ME-008",
+     "09-Dec-2026",
+     "SSC",
+     "MEB",
+     "Signboard particulars",
+     "Submittal",
+     "4.22",
+     "MEB comments 20-Dec-2026; location plan awaited"
+    ],
+    [
+     "COR-011",
+     "In",
+     "PD/LET/202612/002",
+     "09-Dec-2026",
+     "Amlak",
+     "MEB",
+     "No objection to the appointment of the Engineer's Representative",
+     "General",
+     "3.2",
+     "Acknowledged 11-Dec-2026"
+    ],
+    [
+     "COR-010",
+     "Out",
+     "MEB/Post/SKYLINE/26-002",
+     "06-Dec-2026",
+     "MEB",
+     "SSC",
+     "Issue of IFC drawings, transmittal MEB/ASW0061/TR-003 (251 sheets, R0)",
+     "Transmittal",
+     "1.9",
+     "Issued"
+    ],
     [
      "COR-009",
      "In",
@@ -19,7 +175,7 @@
      "Programme B-0 submitted under PC 8.3",
      "Programme",
      "8.3",
-     "Under Engineer's review"
+     "Returned for revision 06-Dec-2026"
     ],
     [
      "COR-008",
@@ -44,18 +200,6 @@
      "General",
      "1.3",
      "Received"
-    ],
-    [
-     "COR-006",
-     "Out",
-     "MEB/Post/Amlak/26-004",
-     "06-Dec-2026",
-     "MEB",
-     "SSC",
-     "Issue of IFC drawings, transmittal IFC-001 Rev01 (251 sheets)",
-     "Transmittal",
-     "1.9",
-     "Rev01 prepared"
     ],
     [
      "COR-005",
@@ -120,22 +264,56 @@
    ]
   },
   "transmittals": {
-   "asOf": "IFC drawing register Rev01, 06-Dec-2026",
+   "asOf": "IFC issue, project e-mails to 28-Dec-2026",
    "rows": [
     [
-     "IFC-001",
-     "Rev01",
+     "TR-003",
+     "R0",
      "06-Dec-2026",
-     "MEB/Post/Amlak/26-004",
+     "MEB/Post/SKYLINE/26-002",
      "251",
      "Architectural, structural, electrical/ELV, mechanical/plumbing/FF/LPG, survey",
-     "Prepared"
+     "Issued electronically"
+    ],
+    [
+     "TR-003",
+     "R0 (e-stamped)",
+     "22-Dec-2026",
+     "E-mail",
+     "251",
+     "MEB electronically stamped IFC set to all parties",
+     "Issued"
+    ],
+    [
+     "SSC/ASF/ME-010",
+     "R0",
+     "24-Dec-2026",
+     "SSC/ASF/ME-010",
+     "251",
+     "Two stamped hard-copy sets delivered by the Contractor",
+     "Received"
     ]
    ]
   },
   "meetings": {
-   "asOf": "MoM register, 14-Dec-2026",
+   "asOf": "MoM register, 28-Dec-2026",
    "rows": [
+    [
+     "PM-02",
+     "Weekly progress meeting",
+     "28-Dec-2026",
+     "Microsoft Teams",
+     "Scheduled 14:00 (moved from 21-Dec, cancelled with Client approval)",
+     "—"
+    ],
+    [
+     "PM-01",
+     "Weekly progress meeting",
+     "14-Dec-2026",
+     "Microsoft Teams",
+     "Rev00 issued 15-Dec-2026",
+     "Comments due within 7 days of issue"
+    ],
     [
      "KOM-01",
      "Kick-off / pre-contract",
@@ -147,15 +325,159 @@
    ]
   },
   "actions": {
-   "asOf": "Action tracker as at 30-Nov-2026",
+   "asOf": "Action tracker, PM-01 and project e-mails to 28-Dec-2026",
    "rows": [
+    [
+     "PM01-01",
+     "PM-01",
+     "Update the open KOM-01 actions for PM-02",
+     "MEB",
+     "28-Dec-2026",
+     "Open"
+    ],
+    [
+     "PM01-02",
+     "PM-01",
+     "Complete review of the Contractor's personnel for Amlak approval",
+     "MEB",
+     "TBC",
+     "Open"
+    ],
+    [
+     "PM01-03",
+     "PM-01",
+     "Follow the communication protocol and copy all relevant recipients",
+     "SSC",
+     "Ongoing",
+     "Open"
+    ],
+    [
+     "PM01-04",
+     "PM-01",
+     "Send project forms, procurement tracker format and folder structure",
+     "MEB",
+     "15-Dec-2026",
+     "Closed 15-Dec-2026"
+    ],
+    [
+     "PM01-05",
+     "PM-01",
+     "Change-management process meeting with the team and the QS",
+     "Amlak",
+     "21-Dec-2026",
+     "Open"
+    ],
+    [
+     "PM01-06",
+     "PM-01",
+     "Submit the Project Management Plan",
+     "MEB",
+     "24-Dec-2026",
+     "Open"
+    ],
+    [
+     "PM01-09",
+     "PM-01",
+     "Issue the Client Instruction for IFC-to-tender changes",
+     "Amlak",
+     "14-Dec-2026",
+     "Closed 14-Dec-2026"
+    ],
+    [
+     "PM01-10",
+     "PM-01",
+     "Draft EI No. 1 (IFC vs tender), share with QS, submit to Amlak",
+     "MEB",
+     "TBC",
+     "Draft sent to Amlak 27-Dec-2026"
+    ],
+    [
+     "PM01-13",
+     "PM-01",
+     "Site-by-site list of items proposed for retention; joint inspection",
+     "SSC",
+     "TBC",
+     "Open"
+    ],
+    [
+     "PM01-14",
+     "PM-01",
+     "Share 07-Dec site visit report and inspection format; inspector to verify retained items",
+     "MEB",
+     "TBC",
+     "Open"
+    ],
+    [
+     "PM01-15",
+     "PM-01",
+     "Update the authority tracker weekly",
+     "MEB",
+     "Weekly",
+     "Open"
+    ],
+    [
+     "PM01-16",
+     "PM-01",
+     "Hand over cleared SAE wayleave CPO/23/2026 and services drawings",
+     "MEB",
+     "15-Dec-2026",
+     "Closed 15-Dec-2026"
+    ],
+    [
+     "PM01-17",
+     "PM-01",
+     "Resubmit revised baseline with XER, resource and cost loading",
+     "SSC",
+     "w/c 20-Dec-2026",
+     "Rev-01 received 27-Dec; Rev-02 issued 27-Dec"
+    ],
+    [
+     "PM01-18",
+     "PM-01",
+     "Submit the site-specific health and safety plan",
+     "SSC",
+     "w/c 20-Dec-2026",
+     "Open"
+    ],
+    [
+     "PM01-19",
+     "PM-01",
+     "Joint survey of site offices, hoarding and signboard",
+     "SSC",
+     "TBC",
+     "Open"
+    ],
+    [
+     "PM01-20",
+     "PM-01",
+     "Return combined Amlak and MEB signboard comments",
+     "MEB",
+     "TBC",
+     "Closed 20-Dec-2026"
+    ],
+    [
+     "PM01-21",
+     "PM-01",
+     "Monthly progress report before the 5th",
+     "MEB",
+     "05-Jan-2027",
+     "Open"
+    ],
+    [
+     "PM01-22",
+     "PM-01",
+     "Live dashboard access, per-site view and party KPIs",
+     "MEB",
+     "TBC",
+     "Per-site views added; access and KPIs to agree"
+    ],
     [
      "ACT-048",
      "KOM-01",
      "Issue draft contract to Contractor for review",
      "Amlak",
      "02-Dec-2026",
-     "Open"
+     "Closed: draft sent to Contractor (PM-01)"
     ],
     [
      "ACT-049",
@@ -163,7 +485,7 @@
      "Issue final IFC drawings",
      "MEB",
      "03-Dec-2026",
-     "IFC-001 Rev01 prepared 06-Dec"
+     "Closed: issued 06-Dec-2026 (TR-003); e-stamped set 22-Dec"
     ],
     [
      "ACT-050",
@@ -171,7 +493,7 @@
      "Baseline programme (resource and cost loaded), cash flow, H&S plan",
      "SSC",
      "02-Dec-2026",
-     "B-0 received 29-Nov"
+     "Baseline Rev-02 issued 27-Dec-2026"
     ],
     [
      "ACT-051",
@@ -203,7 +525,7 @@
      "Share building / demolition permits and wayleaves with Contractor",
      "Amlak",
      "w/e 26-Nov-2026",
-     "Open"
+     "Closed 28-Dec-2026: shared with Contractor"
     ],
     [
      "ACT-017",
@@ -235,7 +557,7 @@
      "Digital signboard artwork",
      "SSC",
      "TBC",
-     "Open"
+     "MEB comments returned 20-Dec-2026"
     ],
     [
      "ACT-060",
