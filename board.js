@@ -124,7 +124,7 @@ function camHolder(pre,souq){const box=$(pre+'ph'),st=CAMS[pre]||(CAMS[pre]={});
  $(pre+'cap').textContent=souq?SQ[souq].name+' · '+SQ[souq].addr:'SAE · SJR · UBK · Isa Town';$(pre+'pc').textContent='';$(pre+'pb').style.width='0';}
 const PER=4.3,XF=.9;
 function camFrame(pre,ts){const st=CAMS[pre];if(!st||st.kind!='photos'||!st.n)return;const N=st.n,t=(ts/1000)%(N*PER),box=$(pre+'ph');const ims=box.children;
- for(let i=0;i<N;i++){const e=ims[i];if(!e)continue;const lt=((t-i*PER)%(N*PER)+N*PER)%(N*PER);let o=0;if(lt<PER)o=1;else if(lt<PER+XF)o=1-(lt-PER)/XF;if(N==1)o=1;const k=Math.min(lt,PER+XF)/(PER+XF);e.style.opacity=o;e.style.zIndex=lt<PER+XF?(lt<PER?1:2):0;e.style.transform=`scale(${1.05+.1*k}) translate(${(i%2?-1:1)*(k-.5)*4}%,0)`;}
+ for(let i=0;i<N;i++){const e=ims[i];if(!e)continue;const lt=((t-i*PER)%(N*PER)+N*PER)%(N*PER);let o=0;if(lt<PER)o=1;else if(lt<PER+XF)o=1-(lt-PER)/XF;if(N==1)o=1;const k=Math.min(lt,PER+XF)/(PER+XF);e.style.opacity=o;e.style.zIndex=lt<PER+XF?(lt<PER?1:2):0;e.style.transform=`scale(${1+.04*k}) translate(${(i%2?-1:1)*(k-.5)*1}%,0)`;}
  const c=Math.floor(t/PER)%N;$(pre+'pc').textContent='VIEW '+(c+1)+'/'+N;$(pre+'cap').textContent=st.caps[c];$(pre+'pb').style.width=((t%PER)/PER*100)+'%';}
 
 /* ---------- SCREEN 1 · PROJECT ---------- */

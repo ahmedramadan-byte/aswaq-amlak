@@ -90,9 +90,9 @@ body.scroll{height:auto}
 
 /* site photo log */
 .dpl{position:relative;aspect-ratio:16/9;max-height:62vh;width:100%;overflow:hidden;border-radius:10px;background:#05080d;border:1px solid var(--ln)}
-.dpl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
+.dpl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.6s ease}
 .dpl img.on{opacity:1;animation:dkb 8s linear forwards}
-@keyframes dkb{from{transform:scale(1.04) translate(1%,0)}to{transform:scale(1.16) translate(-2%,-1%)}}
+@keyframes dkb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.04) translate(-1%,0)}}
 @media (prefers-reduced-motion:reduce){.dpl img.on{animation:none}}
 .dcap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:12px;padding:28px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:14px}
 .dcap span{color:var(--mut)}

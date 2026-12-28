@@ -110,7 +110,7 @@ let PH=[];
 function rPhotos(){
  const L=PH.slice().sort((a,b)=>(a.date||'')<(b.date||'')?1:-1);
  $('pg-photos').innerHTML=head('Photos & video',STATIC?'Site record.':'Site record. Photos are added from the Update page.')+
- `<div class="gal"><figure class="vid"><video src="vid/site.mp4" controls muted playsinline preload="metadata"></video><figcaption>Pre-construction condition video, 7 to 8 Dec 2026 · SAE, SJR, UBK</figcaption></figure>${L.map(p=>`<figure><img src="${p.file?(/^photos\/[\w.-]+$/.test(p.file)?esc(p.file):''):/^\/_blob\//.test(p.url||'')?esc(p.url):'/_blob/'+esc(p.id)}" alt="${esc(p.caption||'Site photo')}" loading="lazy"><figcaption>${esc(p.souq||'')}${p.souq?' · ':''}${fD(p.date)}${p.caption?' · '+esc(p.caption):''}</figcaption></figure>`).join('')}</div>`+
+ `<div class="gal"><figure class="vid"><video src="vid/progress-2026-12-28.mp4" controls muted playsinline preload="metadata"></video><figcaption>Progress update video, 28 Dec 2026 · SAE, SJR, UBK</figcaption></figure>${window.__STATIC?'':'<figure class="vid"><video src="vid/site.mp4" controls muted playsinline preload="metadata"></video><figcaption>Pre-construction condition video, 7 to 8 Dec 2026 · SAE, SJR, UBK</figcaption></figure>'}${L.map(p=>`<figure><img src="${p.file?(/^photos\/[\w.-]+$/.test(p.file)?esc(p.file):''):/^\/_blob\//.test(p.url||'')?esc(p.url):'/_blob/'+esc(p.id)}" alt="${esc(p.caption||'Site photo')}" loading="lazy"><figcaption>${esc(p.souq||'')}${p.souq?' · ':''}${fD(p.date)}${p.caption?' · '+esc(p.caption):''}</figcaption></figure>`).join('')}</div>`+
  (L.length?'':'<p class="mut">No site photos uploaded yet.</p>');
  rDPL();
 }
