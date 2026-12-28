@@ -34,14 +34,16 @@ function sampleDiary(){const o=[];for(let i=13;i>=0;i--){const d=addD('2027-06-3
 const hist=()=>(SAMPLE?sampleHist():(PROG&&Array.isArray(PROG.history)?PROG.history:[])).filter(h=>h&&typeof h.d=='string').slice().sort((a,b)=>a.d<b.d?-1:1);
 const K_=()=>SAMPLE?sampleK():(KPI||{});
 const diary=()=>(SAMPLE?sampleDiary():((P&&P.DIARY&&P.DIARY())||[])).filter(d=>d&&d.date).slice().sort((a,b)=>a.date<b.date?-1:1);
-function series(k){return hist().map(h=>({d:h.d,a:num(k=='ALL'?h.v:h[k])})).filter(h=>h.a!=null).map(h=>{const p=pvAt(CUR[k].curve,h.d);return {d:h.d,a:h.a,p,v:h.a-p,slip:days(h.d,esAt(CUR[k].curve,h.a))}})}
+function series(k){return hist().map(h=>({d:h.d,a:num(k=='ALL'?h.v:h[k])})).filter(h=>h.a!=null).map(h=>{const p=planAt(k,h.d);return {d:h.d,a:h.a,p,v:h.a-p,slip:HOLD()?null:days(h.d,esAt(CUR[k].curve,h.a))}})}
 /* data date: latest progress update, else today */
 function DD(){if(SAMPLE)return '2027-06-30';const p=PROG||{};if(typeof p.dataDate=='string'&&/^\d{4}-\d{2}-\d{2}$/.test(p.dataDate))return p.dataDate;const h=hist();return h.length?h[h.length-1].d:today()}
+const HOLD=()=>!SAMPLE&&!!(PROG&&PROG.holdFc);
+function planAt(k,d){const o=!SAMPLE&&PROG&&PROG.plan&&PROG.dataDate===d?num(PROG.plan[k]):null;return o!=null?o:pvAt(CUR[k].curve,d)}
 function stat(k){const dd=DD(),C=CUR[k].curve,S=series(k),last=S[S.length-1];
  let a=null;if(!SAMPLE&&PROG){const x=num(k=='ALL'?PROG.actual:PROG[k]);if(x!=null)a=x}
  if(a==null&&last&&last.d===dd)a=last.a;if(a==null&&last)a=last.a;
- const p=pvAt(C,dd),spi=k=='ALL'&&!SAMPLE&&PROG&&num(PROG.spi)!=null?+PROG.spi:(a!=null&&p>=0.5?a/p:null);
- const slip=a!=null&&p>=0.5?days(dd,esAt(C,a)):null;
+ const p=planAt(k,dd),spi=k=='ALL'&&!SAMPLE&&PROG&&num(PROG.spi)!=null?+PROG.spi:(a!=null&&p>=0.5?a/p:null);
+ const slip=!HOLD()&&a!=null&&p>=0.5?days(dd,esAt(C,a)):null;
  const b0=k=='ALL'?W.tfc:W.sf[k].finish;let fc=b0;
  if(!SAMPLE&&PROG){if(k=='ALL'&&typeof PROG.forecast=='string'&&/^\d{4}-\d{2}-\d{2}$/.test(PROG.forecast))fc=PROG.forecast;else if(PROG.fc&&typeof PROG.fc[k]=='string'&&/^\d{4}-\d{2}-\d{2}$/.test(PROG.fc[k]))fc=PROG.fc[k];else if(slip!=null&&slip<0)fc=addD(b0,-slip)}
  else if(slip!=null&&slip<0)fc=addD(b0,-slip);
@@ -71,7 +73,7 @@ function sweep(set,min,max,target){if(RM){set(target);return;}let t0=null;const 
  (function f(ts){if(!t0)t0=ts;const k=Math.min(1,(ts-t0)/dur);set(k<.45?min+(max-min)*Math.sin(k/.45*PI/2):max+(target-max)*(1-Math.pow(1-(k-.45)/.55,3)));if(k<1)requestAnimationFrame(f);})(performance.now());}
 function gaugePair(ids,s){
  const sS=gauge($(ids[0]),{min:0,max:100,ticks:5,fmt:v=>Math.round(v),zones:[[0,100,'#163452']],mark:s.p});
- $(ids[0]+'v').textContent=hasA(s)?s.a.toFixed(1)+'%':'—';$(ids[0]+'c').textContent='Plan '+s.p.toFixed(1)+'% (blue mark)'+(hasA(s)?'':' · actual awaited');
+ $(ids[0]+'v').textContent=hasA(s)?s.a.toFixed(2)+'%':'—';$(ids[0]+'c').textContent='Plan '+s.p.toFixed(2)+'% (blue mark)'+(hasA(s)?'':' · actual awaited');
  const sP=gauge($(ids[1]),{min:.5,max:1.5,ticks:4,fmt:v=>v.toFixed(2),zones:[[.5,.85,'#7a2a2a'],[.85,.95,'#7a5a1d'],[.95,1.5,'#1d5a3d']]});
  $(ids[1]+'v').textContent=s.spi==null?'n/a':s.spi.toFixed(2);$(ids[1]+'c').textContent=s.spi==null?(hasA(s)?'Planned value still below 0.5%':'Starts with the first progress update'):'Target 0.95 or above';
  return ()=>{sweep(sS,0,100,hasA(s)?s.a:0);sweep(sP,.5,1.5,s.spi==null?.5:s.spi);};}
@@ -88,7 +90,7 @@ function curve(g,C,S,s,label){g.innerHTML='';const W_=760,H=330,L=48,R=14,T=14,B
  if(S.length)path([[S[0].d<C[0][0]?S[0].d:C[0][0],0]].concat(S.map(x=>[x.d,x.a])),{stroke:'#2ee6a6','stroke-width':4});
  [['#5b9bf0',label],['#2ee6a6','Actual (progress updates)']].forEach((l,j)=>{const y=T+12+j*18;el('line',{x1:L+12,x2:L+40,y1:y,y2:y,stroke:l[0],'stroke-width':3},g);const t=el('text',{x:L+48,y:y+4,class:'ax'},g);t.textContent=l[1];});
  const v=hasA(s)?s.a:s.p,xd=X(+pd(s.dd));el('line',{x1:xd,x2:xd,y1:T,y2:H-B,stroke:'#ffa500','stroke-opacity':.5},g);el('circle',{cx:xd,cy:Y(v),r:7,fill:'#ffa500'},g);const ring=el('circle',{cx:xd,cy:Y(v),r:7,fill:'none',stroke:'#ffa500','stroke-width':3,class:'ring'},g);
- const ta=el('text',{x:xd+14,y:Y(v)-10,class:'ax',fill:'#ffa500'},g);ta.textContent=(s.dd==today()?'TODAY':'DATA DATE')+' · plan '+s.p.toFixed(1)+'%'+(hasA(s)?' · actual '+s.a.toFixed(1)+'%':'');
+ const ta=el('text',{x:xd+14,y:Y(v)-10,class:'ax',fill:'#ffa500'},g);ta.textContent=(s.dd==today()?'TODAY':'DATA DATE')+' · plan '+s.p.toFixed(2)+'%'+(hasA(s)?' · actual '+s.a.toFixed(2)+'%':'');
  return ()=>{if(RM)return;const L0=pp.getTotalLength();pp.style.transition='none';pp.style.strokeDasharray=L0;pp.style.strokeDashoffset=L0;pp.getBoundingClientRect();pp.style.transition='stroke-dashoffset 2.6s ease-out';requestAnimationFrame(()=>pp.style.strokeDashoffset=0);};}
 function countdown(ids,target){const ms=pd(target)-new Date()+864e5-1;if(ms>0){$(ids[0]).textContent=Math.floor(ms/864e5);$(ids[1]).textContent=String(Math.floor(ms%864e5/36e5)).padStart(2,'0');$(ids[2]).textContent=String(Math.floor(ms%36e5/6e4)).padStart(2,'0');$(ids[3]).textContent=String(Math.floor(ms%6e4/1e3)).padStart(2,'0');}}
 function compBox(pre,s,vsLabel){const late=s.delay,sq=s.k!='ALL'&&!s.S.length;$(pre+'fcd').textContent=fl(s.fc);const b=$(pre+'fcb');
@@ -127,7 +129,7 @@ function camFrame(pre,ts){const st=CAMS[pre];if(!st||st.kind!='photos'||!st.n)re
 /* ---------- SCREEN 1 · PROJECT ---------- */
 let run0=null;
 function r0(){const s=stat('ALL'),SS=KEYS.map(stat);
- const K=[['Physical progress',hasA(s)?s.a.toFixed(1)+'%':'—','Plan '+s.p.toFixed(1)+'%'+(hasA(s)?' · '+((s.a-s.p)>=0?'+':'')+(s.a-s.p).toFixed(1)+' pts':' · actual awaited'),hasA(s)?(s.a+0.05>=s.p?'up':'dn'):'am',true],
+ const K=[['Physical progress',hasA(s)?s.a.toFixed(2)+'%':'—','Plan '+s.p.toFixed(2)+'%'+(hasA(s)?' · '+((s.a-s.p)>=0?'+':'')+(s.a-s.p).toFixed(2)+' pts':' · actual awaited'),hasA(s)?(s.a+0.05>=s.p?'up':'dn'):'am',true],
   ['Schedule index · SPI',s.spi==null?'n/a':s.spi.toFixed(2),s.spi==null?'Starts with the first progress update':'Target 0.95 or above',cls(s)],
   ['Finish variance',sgn(s.delay)+' d','vs Time for Completion '+fd(W.tfc),s.delay>0?'dn':'up'],
   ['Critical activities',W.crit+' / '+W.n,Math.round(W.crit/W.n*100)+'% on the critical path (zero float) in Rev-02','dn'],
@@ -136,7 +138,7 @@ function r0(){const s=stat('ALL'),SS=KEYS.map(stat);
  const C=W.curve;$('mini').setAttribute('points',C.map((p,i)=>(i/(C.length-1)*110).toFixed(1)+','+(44-p[1]*.42).toFixed(1)).join(' '));
  const g=gaugePair(['spd','spi'],s);const dc=curve($('g'),C,s.S,s,'Baseline Rev-02 · weighted planned');run0=()=>{g();dc()};
  compBox('',s,'vs Time for Completion '+fl(W.tfc)+' · '+(PROG&&PROG.forecast&&!SAMPLE?'forecast from the progress update':'Rev-02 issued 27-Dec-26, consent follows Employer approval')+' · countdown:');
- $('wf').innerHTML=SS.map(q=>`<div class="wf"><span class="n"><span class="dot" style="background:${SQ[q.k].c}"></span>${q.k} · ${esc(SQ[q.k].name.replace('Souq ',''))}</span><div class="bar"><i style="width:${hasA(q)?q.a:0}%"></i><u style="left:calc(${q.p}% - 1px)"></u></div><span class="pc m${hasA(q)?'':' na'}">${hasA(q)?q.a.toFixed(1):'—'}</span></div><div class="wfs">plan ${q.p.toFixed(1)}% · Rev-02 finish ${fd(q.b0)} · ${W.sf[q.k].crit}/${W.sf[q.k].n} critical</div>`).join('');
+ $('wf').innerHTML=SS.map(q=>`<div class="wf"><span class="n"><span class="dot" style="background:${SQ[q.k].c}"></span>${q.k} · ${esc(SQ[q.k].name.replace('Souq ',''))}</span><div class="bar"><i style="width:${hasA(q)?q.a:0}%"></i><u style="left:calc(${q.p}% - 1px)"></u></div><span class="pc m${hasA(q)?'':' na'}">${hasA(q)?q.a.toFixed(2):'—'}</span></div><div class="wfs">plan ${q.p.toFixed(2)}% · Rev-02 finish ${fd(q.b0)} · ${W.sf[q.k].crit}/${W.sf[q.k].n} critical</div>`).join('');
  /* site today */
  const D=diary(),last=D.filter(x=>num(x.manpower)!=null||num(x.inspections)!=null).pop(),mxs=D.slice(-14),mx=Math.max(1,...mxs.map(x=>num(x.manpower)||0));
  $('sasof').textContent=last?'· diary '+fd(last.date):'· awaiting daily report';
@@ -150,10 +152,10 @@ function r0(){const s=stat('ALL'),SS=KEYS.map(stat);
 let run1=null;
 function r1(){const s=stat('ALL'),SS=KEYS.map(stat);
  $('kpf').innerHTML=[s].concat(SS).map(q=>{const c=q.k=='ALL'?'#f4f7fb':SQ[q.k].c,nm=q.k=='ALL'?'Whole project':q.k+' · '+SQ[q.k].name.replace('Souq ','');
-  return `<div class="t${q.k=='ALL'?'':' cl'}"${q.k=='ALL'?'':` data-go="${3+KEYS.indexOf(q.k)}"`}><div class="l"><span class="dot" style="background:${c}"></span>${esc(nm)}</div><div class="v m">${hasA(q)?q.a.toFixed(1)+'%':'—'}<span style="font-size:.5em;color:var(--ink2)"> / plan ${q.p.toFixed(1)}%</span></div><div class="s ${q.slip==null?'am':q.slip<0?'dn':'up'}">SPI ${q.spi==null?'n/a':q.spi.toFixed(2)} · ${q.slip==null?'slip —':'slip '+sgn(q.slip)+' d'} · finish ${fd(q.fc)}</div></div>`}).join('')+
+  return `<div class="t${q.k=='ALL'?'':' cl'}"${q.k=='ALL'?'':` data-go="${3+KEYS.indexOf(q.k)}"`}><div class="l"><span class="dot" style="background:${c}"></span>${esc(nm)}</div><div class="v m">${hasA(q)?q.a.toFixed(2)+'%':'—'}<span style="font-size:.5em;color:var(--ink2)"> / plan ${q.p.toFixed(2)}%</span></div><div class="s ${q.slip==null?'am':q.slip<0?'dn':'up'}">SPI ${q.spi==null?'n/a':q.spi.toFixed(2)} · ${q.slip==null?'slip —':'slip '+sgn(q.slip)+' d'} · finish ${fd(q.fc)}</div></div>`}).join('')+
   `<div class="t"><div class="l">Programme status</div><div class="v m">Rev-02</div><div class="s am">Baseline issued 27-Dec-26 · consent follows Employer approval</div></div>`;
  $('fr').innerHTML=SS.map((f,i)=>`<div class="fr" data-go="${3+i}" title="Open the ${f.k} sub-project screen"><div class="nm"><b><i style="background:${SQ[f.k].c}"></i>${f.k} · ${esc(SQ[f.k].name.replace('Souq ',''))}</b><span>Rev-02 ${fd(W.sf[f.k].start)} → ${fd(W.sf[f.k].finish)} · ${W.sf[f.k].crit}/${W.sf[f.k].n} critical</span></div><svg id="fc${i}" viewBox="0 0 300 70" preserveAspectRatio="none" aria-label="${f.k} S-curve"></svg>
-  <div class="pa"><div><em>P</em><div class="bar"><i data-w="${f.p}" style="background:var(--blue)"></i></div><b class="m">${f.p.toFixed(1)}%</b></div><div><em>A</em><div class="bar"><i data-w="${hasA(f)?f.a:0}" style="background:var(--green)"></i></div><b class="m">${hasA(f)?f.a.toFixed(1)+'%':'—'}</b></div></div>
+  <div class="pa"><div><em>P</em><div class="bar"><i data-w="${f.p}" style="background:var(--blue)"></i></div><b class="m">${f.p.toFixed(2)}%</b></div><div><em>A</em><div class="bar"><i data-w="${hasA(f)?f.a:0}" style="background:var(--green)"></i></div><b class="m">${hasA(f)?f.a.toFixed(2)+'%':'—'}</b></div></div>
   <div class="fn"><b class="m">${fd(f.fc)}</b><span class="${f.delay>0?'dn':'up'}">${sgn(f.delay)} d vs ${fd(W.tfc)}</span><br><span style="color:var(--ink3)">${f.slip==null?'slip —':'slip '+sgn(f.slip)+' d'}</span></div></div>`).join('');
  const t0p=+pd(W.start),t1p=+pd(W.tfc)+10*864e5;
  SS.forEach((f,i)=>{const g=$('fc'+i),X=t=>4+(t-t0p)/(t1p-t0p)*292,Y=v=>66-v*.62;
@@ -166,8 +168,8 @@ function r1(){const s=stat('ALL'),SS=KEYS.map(stat);
  $('frsrc').textContent='Shaded band = souq start → forecast finish · orange line = data date '+fd(s.dd)+' · red dashed = Time for Completion '+fd(W.tfc)+' · planned curves weighted from baseline Rev-02';
  /* trend: Rev-02 then each progress update */
  const TR=[{label:'Baseline Rev-02',dd:'2026-12-27',delay:0,spi:null,fr:Object.fromEntries(KEYS.map(k=>[k,{delay:days(W.tfc,W.sf[k].finish)}]))}].concat(hist().map(h=>{const r={label:'Update',dd:h.d,fr:{}};
-  const a=num(h.v),C=W.curve,p=pvAt(C,h.d);const sl=a!=null&&p>=.5?days(h.d,esAt(C,a)):0;r.delay=sl<0?-sl:0;r.spi=a!=null&&p>=.5?a/p:null;
-  KEYS.forEach(k=>{const ak=num(h[k]),pk=pvAt(CUR[k].curve,h.d),sk=ak!=null&&pk>=.5?days(h.d,esAt(CUR[k].curve,ak)):0;r.fr[k]={delay:days(W.tfc,addD(W.sf[k].finish,sk<0?-sk:0))}});return r})).slice(-8);
+  const a=num(h.v),C=W.curve,p=planAt('ALL',h.d);const sl=!HOLD()&&a!=null&&p>=.5?days(h.d,esAt(C,a)):0;r.delay=sl<0?-sl:0;r.spi=a!=null&&p>=.5?a/p:null;
+  KEYS.forEach(k=>{const ak=num(h[k]),pk=pvAt(CUR[k].curve,h.d),sk=!HOLD()&&ak!=null&&pk>=.5?days(h.d,esAt(CUR[k].curve,ak)):0;r.fr[k]={delay:days(W.tfc,addD(W.sf[k].finish,sk<0?-sk:0))}});return r})).slice(-8);
  TR.forEach((t,i)=>{t.label=i?(TR.length>4?'U'+i:'Update '+i):(TR.length>4?'R02':'Baseline Rev-02')});
  const g=$('tr');g.innerHTML='';const Wt=620,H=300,L=46,R=50,T=44,B=40,n=TR.length;const cw=(Wt-L-R)/n,X=i=>L+cw*(i+.5);
  const dv=TR.flatMap(t=>[t.delay].concat(Object.values(t.fr).map(f=>f.delay)));const top=Math.max(10,Math.ceil(Math.max(...dv)/10)*10),bot=Math.min(-10,Math.floor(Math.min(...dv)/10)*10);
@@ -238,7 +240,7 @@ let run3=null,curQ='SAE';
 function r3(k){curQ=k;const s=stat(k),q=SQ[k],sf=W.sf[k],dd=s.dd,A=ACTS.filter(a=>a[2]==k);
  $('qdot').style.background=q.c;$('qgt').textContent=k+' · '+q.name;$('qsch').textContent=k+' S-curve · baseline Rev-02 vs actual';$('qch').textContent=k+' · '+q.name.replace('Souq ','')+' · forecast finish';
  const stA=!SAMPLE&&PROG&&PROG.startedQ?num(PROG.startedQ[k]):null;
- $('qk').innerHTML=[[`<span class="dot" style="background:${q.c}"></span>${esc(k)} progress`,hasA(s)?s.a.toFixed(1)+'%':'—','Plan '+s.p.toFixed(1)+'%'+(hasA(s)?' · '+((s.a-s.p)>=0?'+':'')+(s.a-s.p).toFixed(1)+' pts':' · actual awaited'),hasA(s)?(s.a+0.05>=s.p?'up':'dn'):'am'],
+ $('qk').innerHTML=[[`<span class="dot" style="background:${q.c}"></span>${esc(k)} progress`,hasA(s)?s.a.toFixed(2)+'%':'—','Plan '+s.p.toFixed(2)+'%'+(hasA(s)?' · '+((s.a-s.p)>=0?'+':'')+(s.a-s.p).toFixed(2)+' pts':' · actual awaited'),hasA(s)?(s.a+0.05>=s.p?'up':'dn'):'am'],
   ['SPI · slip',s.spi==null?'n/a':s.spi.toFixed(2),s.slip==null?'Slip shows with the first update':'Earned-schedule slip '+sgn(s.slip)+' d',cls(s)],
   ['Forecast finish',fd(s.fc),'Rev-02 '+fd(s.b0)+' · '+sgn(s.delay)+' d vs completion',s.delay>0?'dn':'up'],
   ['Critical activities',sf.crit+' / '+sf.n,Math.round(sf.crit/sf.n*100)+'% of '+k+' activities flagged critical',sf.crit/sf.n>.3?'dn':'am'],
@@ -261,7 +263,7 @@ function r3(k){curQ=k;const s=stat(k),q=SQ[k],sf=W.sf[k],dd=s.dd,A=ACTS.filter(a
   const t=el('text',{x:Math.min(lx+10,Wv-150),y:Math.max(14,ly-10),class:'ax',fill:col,'font-weight':700},tk);t.textContent=(up?'▲ ':'▼ ')+(S[S.length-1].v>=0?'+':'')+S[S.length-1].v.toFixed(2)+' pts vs plan';}
  else{el('line',{x1:0,x2:Wv,y1:Hv/2,y2:Hv/2,stroke:'#3a5778','stroke-dasharray':'3 4'},tk);const t=el('text',{x:Wv/2,y:Hv/2-10,'text-anchor':'middle',class:'ax'},tk);t.textContent='Variance trend (actual − planned) starts with the first progress update';}
  const PK=pkgs(k,dd);
- $('qwf').innerHTML=PK.map(x=>`<div class="wf" title="${esc(x.name)}: plan ${x.planned.toFixed(1)}% at ${fd(dd)} · ${fd(x.start)} to ${fd(x.finish)} · ${x.crit}/${x.n} critical"><span class="n">${esc(x.name.replace(' works','').replace(' Works',''))}<small>${fd(x.start).slice(0,6)} → ${fd(x.finish).slice(0,6)}</small></span><div class="bar"><i style="width:${x.actual!=null?x.actual:0}%"></i><u style="left:calc(${x.planned}% - 1px)"></u></div><span class="pc m${x.actual==null?' na':''}">${x.actual!=null?x.actual.toFixed(0)+'%':'—'}</span></div>`).join('')+`<div class="wfs">Blue mark = planned % at ${fd(dd)} (Rev-02, duration-weighted) · green = actual when reported</div>`;
+ $('qwf').innerHTML=PK.map(x=>`<div class="wf" title="${esc(x.name)}: plan ${x.planned.toFixed(2)}% at ${fd(dd)} · ${fd(x.start)} to ${fd(x.finish)} · ${x.crit}/${x.n} critical"><span class="n">${esc(x.name.replace(' works','').replace(' Works',''))}<small>${fd(x.start).slice(0,6)} → ${fd(x.finish).slice(0,6)}</small></span><div class="bar"><i style="width:${x.actual!=null?x.actual:0}%"></i><u style="left:calc(${x.planned}% - 1px)"></u></div><span class="pc m${x.actual==null?' na':''}">${x.actual!=null?x.actual.toFixed(0)+'%':'—'}</span></div>`).join('')+`<div class="wfs">Blue mark = planned % at ${fd(dd)} (Rev-02, duration-weighted) · green = actual when reported</div>`;
  CAMS.q=null;camFill('q',k);
  run3=()=>{g();dc()};}
 
@@ -318,7 +320,7 @@ function rT(){const s=stat('ALL'),SS=KEYS.map(stat),dd=s.dd,R=(P&&P.R())||{};
  const L30=ACTS.filter(a=>a[6]>=dd&&a[5]<=addD(dd,30)).sort((a,b)=>a[5]<b[5]?-1:1);$('obl').textContent=L30.length+' ACTS';
  $('ob').innerHTML=L30.slice(0,14).map(a=>{const run=a[5]<=dd;return `<div style="--c:${SQ[a[2]]?SQ[a[2]].c:'#8fb3d9'}"><b class="${a[7]?'cr':run?'ru':''}">${a[7]?'CRIT':run?'RUN':'START'}</b><span class="m">${esc(a[0])}</span><span>${esc(a[2]=='PROJECT-WIDE'?'ALL':a[2])}</span><span title="${esc(a[1])}">${esc(a[1])}</span><em>${fd(a[5]).slice(0,6)}</em></div>`}).join('')||'<div><span>No activity in the next 30 days</span></div>';
  /* souq metrics */
- $('sqm').innerHTML=SS.map(q=>`<div class="sm m"><b style="color:${SQ[q.k].c}">${q.k}</b><div class="bb"><i style="width:${q.p}%;background:${SQ[q.k].c}55"></i><i style="width:${hasA(q)?q.a:0}%;background:${SQ[q.k].c}"></i><u style="left:${q.p}%"></u></div><em>${q.p.toFixed(1)} / ${hasA(q)?q.a.toFixed(1):'—'}</em></div><div class="tsub" style="margin:-2px 0 2px 48px">CRIT ${W.sf[q.k].crit}/${W.sf[q.k].n} · Rev-02 ${fd(W.sf[q.k].start)} → ${fd(q.b0)} · SPI ${q.spi==null?'n/a':q.spi.toFixed(2)}</div>`).join('');
+ $('sqm').innerHTML=SS.map(q=>`<div class="sm m"><b style="color:${SQ[q.k].c}">${q.k}</b><div class="bb"><i style="width:${q.p}%;background:${SQ[q.k].c}55"></i><i style="width:${hasA(q)?q.a:0}%;background:${SQ[q.k].c}"></i><u style="left:${q.p}%"></u></div><em>${q.p.toFixed(2)} / ${hasA(q)?q.a.toFixed(2):'—'}</em></div><div class="tsub" style="margin:-2px 0 2px 48px">CRIT ${W.sf[q.k].crit}/${W.sf[q.k].n} · Rev-02 ${fd(W.sf[q.k].start)} → ${fd(q.b0)} · SPI ${q.spi==null?'n/a':q.spi.toFixed(2)}</div>`).join('');
  /* small S-curve */
  const h=$('tsc');h.innerHTML='';const C=W.curve,t0=+pd(C[0][0]),t1=+pd(C[C.length-1][0]),Xs=t=>6+(t-t0)/(t1-t0)*408,Ys=v=>192-v*1.82;
  [25,50,75].forEach(v=>el('line',{x1:6,x2:414,y1:Ys(v),y2:Ys(v),stroke:'#0e2036'},h));
@@ -326,7 +328,7 @@ function rT(){const s=stat('ALL'),SS=KEYS.map(stat),dd=s.dd,R=(P&&P.R())||{};
  el('path',{d:C.map((c,i)=>(i?'L':'M')+Xs(+pd(c[0])).toFixed(1)+','+Ys(c[1]).toFixed(1)).join(''),fill:'none',stroke:'#5b9bf0','stroke-width':2},h);
  if(s.S.length)el('path',{d:'M'+Xs(t0)+','+Ys(0)+s.S.map(x=>'L'+Xs(+pd(x.d)).toFixed(1)+','+Ys(x.a).toFixed(1)).join(''),fill:'none',stroke:'#2ee6a6','stroke-width':2.4},h);
  const xd=Xs(+pd(dd));el('line',{x1:xd,x2:xd,y1:4,y2:196,stroke:'#ffd23f','stroke-dasharray':'2 3'},h);el('circle',{cx:xd,cy:Ys(hasA(s)?s.a:s.p),r:4,fill:'#ffd23f'},h);
- $('scl').textContent='PLAN '+s.p.toFixed(1)+'% · ACT '+(hasA(s)?s.a.toFixed(1)+'%':'—');}
+ $('scl').textContent='PLAN '+s.p.toFixed(2)+'% · ACT '+(hasA(s)?s.a.toFixed(2)+'%':'—');}
 
 /* network torus centrepiece (canvas) */
 const NET={nodes:null};
@@ -359,8 +361,8 @@ function netLegend(){const dd=stat('ALL').dd;$('nnl').textContent='ROT · '+fd(d
 /* ---------- tapes, note ---------- */
 function tapes(){const s=stat('ALL'),dn=days(W.start,today())+1;$('day').textContent=dn<1?'STARTS '+fd(W.start).toUpperCase():'DAY '+Math.min(dn,365)+' / 365';
  $('upd').textContent=(SAMPLE?'SAMPLE':(PROG&&PROG.ref?String(PROG.ref).slice(0,40):'BASELINE REV-02'))+(PROG||SAMPLE?' · DATA DATE ':' · NO PROGRESS UPDATE YET · ')+fd(s.dd).toUpperCase();
- const items=[['ASW-PROG',hasA(s)?s.a.toFixed(1)+'%':'—','plan '+s.p.toFixed(1)+'%',hasA(s)?(s.a+0.05>=s.p?'up':'dn'):'am'],['ASW-SPI',s.spi==null?'n/a':s.spi.toFixed(2),s.spi==null?'no progress update yet':'target 0.95',cls(s)],['ASW-FINISH',fd(s.fc),s.delay>0?'▲ '+s.delay+' d late':'on Time for Completion',s.delay>0?'dn':'up']]
-  .concat(KEYS.map(k=>{const q=stat(k);return [k+' plan/actual',q.p.toFixed(1)+'% / '+(hasA(q)?q.a.toFixed(1)+'%':'—'),q.slip==null?'Rev-02 finish '+fd(q.b0):'slip '+sgn(q.slip)+' d',q.slip==null?'am':q.slip<0?'dn':'up']}))
+ const items=[['ASW-PROG',hasA(s)?s.a.toFixed(2)+'%':'—','plan '+s.p.toFixed(2)+'%',hasA(s)?(s.a+0.05>=s.p?'up':'dn'):'am'],['ASW-SPI',s.spi==null?'n/a':s.spi.toFixed(2),s.spi==null?'no progress update yet':'target 0.95',cls(s)],['ASW-FINISH',fd(s.fc),s.delay>0?'▲ '+s.delay+' d late':'on Time for Completion',s.delay>0?'dn':'up']]
+  .concat(KEYS.map(k=>{const q=stat(k);return [k+' plan/actual',q.p.toFixed(2)+'% / '+(hasA(q)?q.a.toFixed(2)+'%':'—'),q.slip==null?'Rev-02 finish '+fd(q.b0):'slip '+sgn(q.slip)+' d',q.slip==null?'am':q.slip<0?'dn':'up']}))
   .concat([['ASW-CRIT',W.crit+' / '+W.n,'critical in Rev-02','dn'],['TIME FOR COMPLETION','12 months','to 12-Dec-2027','up'],['POSSESSION','3 souqs','from 01-Dec-2026','up'],['IFC','251 sheets','TR-003 · 06-Dec-2026','up']]);
  $('t1').innerHTML=tapeH(items);
  const N=((P&&P.NEWS&&P.NEWS())||[]).map(n=>n.text).filter(Boolean).slice(0,6);
@@ -400,7 +402,7 @@ $('smp').addEventListener('click',()=>{SAMPLE=!SAMPLE;NET.nodes=null;$('smp').se
 $('askB').onclick=$('askT').onclick=()=>{const p=$('askP');p.hidden=!p.hidden;if(!p.hidden)$('askQ').focus()};$('askX').onclick=()=>{$('askP').hidden=true;$('askB').focus()};
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('askP').hidden){$('askP').hidden=true}});
 const QA={
- 'Progress by souq':()=>['ALL',...KEYS].map(k=>{const s=stat(k);return `${k=='ALL'?'Whole project':k}: planned ${s.p.toFixed(2)}% at ${fd(s.dd)}, actual ${hasA(s)?s.a.toFixed(1)+'%'+(s.slip!=null?', slip '+sgn(s.slip)+' days':''):'not yet reported'}; forecast finish ${fl(s.fc)}.`}).join('\n'),
+ 'Progress by souq':()=>['ALL',...KEYS].map(k=>{const s=stat(k);return `${k=='ALL'?'Whole project':k}: planned ${s.p.toFixed(2)}% at ${fd(s.dd)}, actual ${hasA(s)?s.a.toFixed(2)+'%'+(s.slip!=null?', slip '+sgn(s.slip)+' days':''):'not yet reported'}; forecast finish ${fl(s.fc)}.`}).join('\n'),
  'What is late?':()=>{const L=KEYS.map(k=>{const s=stat(k);return s.slip!=null&&s.slip<0?`${k} is ${-s.slip} days behind plan (${(s.a-s.p).toFixed(2)} pts).`:null}).filter(Boolean);const R=P.R(),pa=(R.actions.rows||[]).filter(r=>!/clos/i.test(r[5])&&/\d{2}-\w{3}-\d{4}/.test(r[4])&&new Date(r[4])<new Date()).map(r=>`${r[0]} ${r[2]} (${r[3]}, due ${r[4]})`);return (L.length?L.join('\n'):'No souq is reported behind plan yet (no actual progress reported).')+(pa.length?'\n\nOverdue actions:\n'+pa.join('\n'):'')},
  'Next 2 weeks':()=>{const t=stat('ALL').dd,e=addD(t,14);const L=ACTS.filter(a=>a[5]>t&&a[5]<=e);return L.length?L.map(a=>`${fd(a[5])} · ${a[2]} · ${a[1]}${a[7]?' (critical)':''}`).join('\n'):'No Rev-02 activity is planned to start in the next 14 days.'},
  'Permits':()=>(P.R().permits.rows||[]).filter(r=>r[6]!='ok'||(r[5]&&days(today(),r[5])<240)).map(r=>`${r[0]} ${r[1]} ${r[3]}: ${r[7]}${r[5]?' · expires '+fd(r[5])+' ('+days(today(),r[5])+' days)':''}`).join('\n')||'All permits are in order.',
@@ -411,7 +413,7 @@ $('qchips').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=
 let ctl=null;
 function ctx(){const R=P.R(),t=today();
  return JSON.stringify({today:t,project:{name:'Aswaq Development Project for Amlak (ASW0061), three souqs in Isa Town, Bahrain',employer:'Amlak',engineer:'Millet Engineering Bureau',contractor:'Smart Skyline Contracting',contract:'FIDIC 1999 Red Book with Particular Conditions',commencement:W.start,completion:W.tfc,programme:'Baseline programme Rev-02 issued 27-Dec-2026, '+W.n+' activities and milestones; formal consent follows the Employer\'s approval'},
-  souqs:['ALL',...KEYS].map(k=>{const s=stat(k);return {souq:k,name:k=='ALL'?'Whole project':SQ[k].name,dataDate:s.dd,planned:+s.p.toFixed(2),actual:s.a,spi:s.spi==null?null:+s.spi.toFixed(2),slipDays:s.slip,b0Finish:s.b0,forecastFinish:s.fc,daysVsCompletion:s.delay,critical:k=='ALL'?W.crit:W.sf[k].crit,activities:k=='ALL'?W.n:W.sf[k].n,packages:k=='ALL'?undefined:pkgs(k,s.dd).map(x=>({name:x.name,planned:+x.planned.toFixed(1),actual:x.actual,start:x.start,finish:x.finish})),updates:s.S.map(x=>({date:x.d,actual:x.a,planned:+x.p.toFixed(2),slipDays:x.slip}))}}),
+  souqs:['ALL',...KEYS].map(k=>{const s=stat(k);return {souq:k,name:k=='ALL'?'Whole project':SQ[k].name,dataDate:s.dd,planned:+s.p.toFixed(2),actual:s.a,spi:s.spi==null?null:+s.spi.toFixed(2),slipDays:s.slip,b0Finish:s.b0,forecastFinish:s.fc,daysVsCompletion:s.delay,critical:k=='ALL'?W.crit:W.sf[k].crit,activities:k=='ALL'?W.n:W.sf[k].n,packages:k=='ALL'?undefined:pkgs(k,s.dd).map(x=>({name:x.name,planned:+x.planned.toFixed(2),actual:x.actual,start:x.start,finish:x.finish})),updates:s.S.map(x=>({date:x.d,actual:x.a,planned:+x.p.toFixed(2),slipDays:x.slip}))}}),
   registerKPIs:KPI||'not reported yet',siteDiaryLatest:diary().slice(-5),news:P.NEWS().slice(0,10).map(n=>n.text),
   letters:R.letters.rows,actions:R.actions.rows,meetings:R.meetings.rows,permits:R.permits.rows,transmittals:R.transmittals.rows,
   activitiesInProgress:ACTS.filter(a=>a[5]<=t&&a[6]>=t),activitiesNext30Days:ACTS.filter(a=>a[5]>t&&a[5]<=addD(t,30)),activityColumns:['id','name','area','package','durationWd','start','finish','critical']})}
