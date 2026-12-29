@@ -304,6 +304,19 @@ body:not(.scroll) .askp{top:96px;bottom:auto}
 @media (max-width:620px){#app .tg{grid-template-columns:1fr;grid-template-areas:"a" "b" "e" "c" "f" "d" "g" "h"}}
 #app .ox{fill:#5d7a99;font-size:10px;font-family:var(--mono)}
 
+#app .scr.xs{overflow:auto;padding-right:4px}
+#app .tabs .xt{--c:#ffb547}
+.askp form .mic{background:#38d6ff;color:#04121f;border:0;border-radius:50%;width:38px;min-width:38px;height:38px;font-size:17px;cursor:pointer}
+.askp form .mic.on{background:#ff4d5e;animation:mp 1s infinite}
+@keyframes mp{50%{box-shadow:0 0 0 6px rgba(255,77,94,.25)}}
+.askp form select{background:#071222;color:#d5deea;border:1px solid #1d3552;border-radius:6px;padding:0 4px;font-size:12px}
+.askp form .spk{background:none;border:1px solid #1d3552;border-radius:6px;cursor:pointer;color:#d5deea;min-width:36px}
+.askp form .spk[aria-pressed=false]{opacity:.45}
+.askp .ans .src{display:block;color:#8796ab;font-size:11.5px;margin-top:6px}
+.askp .ans a.mt{display:inline-block;margin-top:8px;color:#04121f;background:#ffb547;border-radius:4px;padding:4px 10px;text-decoration:none;font-weight:700}
+.askp .aq{border-top:1px solid #1d3552;padding-top:6px;font-size:12px;color:#a9b8cc;max-height:140px;overflow:auto}
+.askp .aq b{color:#ffb547}
+
 </style>
 <link rel="stylesheet" href="portal.css?v=df472215">
 </head>
@@ -321,6 +334,10 @@ body:not(.scroll) .askp{top:96px;bottom:auto}
    <button role="tab" id="tb3" aria-selected="false" class="sq" style="--c:#5b9bf0">SAE<span class="tp"></span></button>
    <button role="tab" id="tb4" aria-selected="false" class="sq" style="--c:#b18cf0">SJR<span class="tp"></span></button>
    <button role="tab" id="tb5" aria-selected="false" class="sq" style="--c:#2ee6a6">UBK<span class="tp"></span></button>
+   <span class="sep xsep" aria-hidden="true" hidden></span>
+   <button role="tab" id="tb7" aria-selected="false" class="xt" hidden>RISKS<span class="tp"></span></button>
+   <button role="tab" id="tb8" aria-selected="false" class="xt" hidden>FINANCE<span class="tp"></span></button>
+   <button role="tab" id="tb9" aria-selected="false" class="xt" hidden>TIME BARS<span class="tp"></span></button>
    <button class="pz" id="pz" aria-label="Pause auto-rotate" title="Pause / resume auto-rotate">❚❚</button>
    <button class="ak" id="askT" aria-controls="askP" title="Ask the PM assistant">ASK PM</button>
    <button class="smp" id="smp" hidden title="Editors: preview the layout with sample figures">SAMPLE</button>
@@ -408,6 +425,7 @@ body:not(.scroll) .askp{top:96px;bottom:auto}
  </div>
  </section>
 
+ <section class="scr xs" id="s5" role="tabpanel" hidden><div id="xs"></div></section>
  <div class="tk t2"><div class="in m" id="t2"></div></div>
  <div class="note" id="note"></div>
 </div>
@@ -416,8 +434,9 @@ body:not(.scroll) .askp{top:96px;bottom:auto}
  <div class="ah"><b>ASK THE PM</b><button type="button" id="askX" aria-label="Close">✕</button></div>
  <p class="as" id="askSub">Quick answers from the portal data.</p>
  <div class="qc" id="qchips"></div>
- <form id="askF"><input id="askQ" maxlength="400" placeholder="Ask about progress, delays, permits, letters…" aria-label="Question for the PM assistant"><button>Ask</button></form>
+ <form id="askF"><button type="button" id="askM" class="mic" title="Ask by voice" aria-label="Ask by voice">🎤</button><select id="askL" aria-label="Voice language"><option value="en-GB">EN</option><option value="ar-BH">عربي</option></select><input id="askQ" maxlength="400" placeholder="Speak or type: progress, milestones, permits…" aria-label="Question for the PM assistant"><button>Ask</button><button type="button" id="askS" class="spk" title="Read answers aloud" aria-pressed="true">🔊</button></form>
  <div class="ans" id="ans" aria-live="polite"></div>
+ <div class="aq" id="askQL" hidden></div>
 </aside>
 
 <main>
@@ -434,6 +453,6 @@ body:not(.scroll) .askp{top:96px;bottom:auto}
 </main>
 <script>window.__STATIC="27-Dec-2026"</script>
 <script src="portal.js?v=895bdba9"></script>
-<script src="board.js?v=fb815289"></script>
+<script src="board.js?v=4317f19e"></script>
 </body>
 </html>
