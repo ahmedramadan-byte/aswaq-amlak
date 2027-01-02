@@ -8,11 +8,11 @@ const R={...B};let DIARY=[],NEWS=[]; /* registers in use: db overrides baseline 
 let db=null,assets=null,live=false;
 window.__portal={R:()=>R,ACTS,DIARY:()=>DIARY,NEWS:()=>NEWS,PH:()=>PH,db:()=>db,assets:()=>assets};
 const STATIC=typeof window.__STATIC=='string';
-const VIEWS=['dashboard','programme','site-diary','correspondence','drawings','meetings','permits','photos','site-office','team'].concat(STATIC?[]:['update']);
-const NAMES={dashboard:'Dashboard',programme:'Programme','site-diary':'Site diary',correspondence:'Correspondence',drawings:'Drawings',meetings:'Meetings & actions',permits:'Permits',photos:'Photos','site-office':'Site office',team:'Team',update:'Update'};
+const VIEWS=['dashboard','programme','site-diary','correspondence','drawings','meetings','permits','photos','site-office'].concat(STATIC?[]:['update']);
+const NAMES={dashboard:'Dashboard',programme:'Programme','site-diary':'Site diary',correspondence:'Correspondence',drawings:'Drawings',meetings:'Meetings & actions',permits:'Permits',photos:'Photos','site-office':'Site office team',update:'Update'};
 $('nav').innerHTML='<a class="brand" href="#dashboard">ASWAQ <span>ASW0061</span></a><div class="links">'+VIEWS.map(v=>`<a href="#${v}" data-v="${v}">${NAMES[v]}</a>`).join('')+'</div><span class="dbs" id="dbs">Baseline data</span>';
 function route(){
- const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'dashboard';
+ const h=location.hash.slice(1)=='team'?'site-office':location.hash.slice(1),v=VIEWS.includes(h)?h:'dashboard';
  document.querySelectorAll('#nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v==v));
  $('app').style.display=v=='dashboard'?'':'none';{const b=$('board');if(b)b.hidden=v!='dashboard'}
  document.querySelectorAll('.pg').forEach(p=>p.hidden=p.id!='pg-'+v);
@@ -116,8 +116,7 @@ function rPhotos(){
 }
 /* ---------- Team ---------- */
 function rTeam(){
- $('pg-team').innerHTML=head('Project team','Contract parties under FIDIC 1999 (Red Book) as amended by the Particular Conditions.')+
- `<div class="cards">${R.team.map(t=>`<section class="card"><span>${esc(t[0])}</span><h3>${esc(t[1])}</h3>${t[2].length?'<ul>'+t[2].map(p=>`<li><b>${esc(p[0])}</b> ${esc(p[1])}</li>`).join('')+'</ul>':''}</section>`).join('')}</div>
+ window.__parties=`<div class="cards">${R.team.map(t=>`<section class="card"><span>${esc(t[0])}</span><h3>${esc(t[1])}</h3>${t[2].length?'<ul>'+t[2].map(p=>`<li><b>${esc(p[0])}</b> ${esc(p[1])}</li>`).join('')+'</ul>':''}</section>`).join('')}</div>
  <section class="card"><span>Contract</span><h3>Aswaq Development Project, three souqs in Isa Town</h3><ul><li><b>Letter of Award</b> EXO/077/2026, 17-Nov-2026</li><li><b>Commencement Date</b> 13-Dec-2026</li><li><b>Time for Completion</b> 12 months, to 12-Dec-2027</li><li><b>Sites</b> SAE Bldg 509 Rd 1534 Blk 815 · SJR Bldg 895 Rd 1614 Blk 816 · UBK Bldg 40 Rd 1304 Blk 813</li></ul></section>`;
 }
 /* ---------- Update (editors) ---------- */

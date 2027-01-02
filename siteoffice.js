@@ -72,13 +72,9 @@ function board(){
   {title:'Permits',items:rows(R.permits).filter(x=>x[6]!='ok').map(x=>`${x[0]} ${x[1]}: ${openPart(x[7])}`)},
   {title:'On site',items:(P.ACTS||[]).filter(a=>CIVIL.includes(a[3])&&a[5]<=t&&a[6]>=t).map(a=>`${a[2]}: ${a[1]}`)}]};
 }
-/* One room, shown on whichever of the two pages is open. */
 function office(){
- const team=document.getElementById('pg-team'),site=document.getElementById('pg-site-office');
- if(team&&!team.querySelector('.o3s')){const d=document.createElement('div');d.className='o3team';
-  d.innerHTML='<h3>Site office</h3><div class="o3s"><p>Opening the office…</p></div>'+KEY+'<span>These are work roles supported by digital assistants, not named staff. <a href="#site-office">See each role and its tasks</a></span></p><h3>Contract parties</h3>';
-  const h=team.querySelector('.ph');if(h)h.after(d)}
- const page=[site,team].find(p=>p&&!p.hidden),slot=page&&page.querySelector('.o3s');if(!slot)return;
+ const site=document.getElementById('pg-site-office');
+ const slot=site&&!site.hidden&&site.querySelector('.o3s');if(!slot)return;
  if(room){if(room.el.parentNode!==slot)slot.replaceChildren(room.el);room.update(states());room.board(board());room.resize();return}
  if(loading)return;
  loading=import('./office3d/stage.js?v=4').then(m=>{room=m.mount(ROLES.map(r=>({id:r.id,short:r.s,helmet:!!r.hat})),jump);office()}).catch(()=>{document.querySelectorAll('.o3s').forEach(e=>{e.classList.add('off');e.textContent='The 3D office needs a browser with 3D graphics (WebGL). The roles are listed on the Site office page.'})});
@@ -100,8 +96,8 @@ window.__siteOffice=()=>{
    <div><b class="sl">On the desk now</b><ul class="nw">${k?`<li><b>${esc(k.task)}</b> <small>${fD(k.date)}</small></li>`:''}${now(id,P,L).map(line).join('')}</ul></div>
    <div><b class="sl">Works with</b><p>${r.h.map(esc).join(', ')}</p></div></article>`};
  const node=id=>`<a class="nd" href="#site-office" data-go="so-${id}">${esc(title(id))}</a>`;
- box.innerHTML=`<header class="ph"><h2>Site office</h2><p>How the Engineer's work on the three souqs is divided, and what each role has in front of it. Figures come from this portal's own registers.</p></header>
- <p class="sonote"><b>These are work roles supported by digital assistants, not named staff.</b> The people responsible are on the <a href="#team">Team</a> page. Nothing here is a notice, instruction, approval or determination under the Contract.</p>
+ box.innerHTML=`<header class="ph"><h2>Site office team</h2><p>How the Engineer's work on the three souqs is divided, and what each role has in front of it. Figures come from this portal's own registers.</p></header>
+ <p class="sonote"><b>These are work roles supported by digital assistants, not named staff.</b> The people responsible are listed under <a href="#site-office" data-go="so-parties">Contract parties</a>. Nothing here is a notice, instruction, approval or determination under the Contract.</p>
  <div class="o3s"><p>Opening the office…</p></div>
  ${KEY}<span>Drag to turn the room. Click a person, a render or the whiteboard to go closer.</span></p>
  <div class="soc"><div class="top">${node('project-manager')}</div><div class="bra">${GROUPS.map(g=>`<div class="bn"><h3>${esc(g[0])}</h3>${g[1].map(node).join('')}</div>`).join('')}</div></div>
@@ -111,7 +107,8 @@ window.__siteOffice=()=>{
  <ol class="flow"><li><b>Site</b>Resident engineer records the reservation with the drawing number</li><li><b>Coordinator</b>Discipline coordinator checks it against the other disciplines</li><li><b>Design manager</b>Design review agrees the answer</li><li><b>Site</b>Answer returns with the revised drawing, if one is needed</li></ol>
  ${W.q.length?`<div class="scroll"><table class="stack"><thead><tr>${['No.','Date','Raised by','Discipline','Drawing','Query','Status'].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${W.q.map(q=>`<tr>${[q.no,fD(q.date),title(q.by),q.discipline,q.drawing,q.query].map((c,i)=>`<td data-l="${['No.','Date','Raised by','Discipline','Drawing','Query'][i]}">${esc(c)}</td>`).join('')}<td data-l="Status">${pill(q.status||'Open')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No design queries recorded yet.</div>'}
  <h3>Work log</h3>
- ${W.log.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Role</th><th>Task</th><th>Status</th></tr></thead><tbody>${W.log.slice().sort((a,b)=>String(a.date)<String(b.date)?1:-1).slice(0,40).map(l=>`<tr><td data-l="Date">${fD(l.date)}</td><td data-l="Role">${esc(title(l.role))}</td><td data-l="Task">${esc(l.task)}</td><td data-l="Status">${pill(l.status||'In progress')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No entries yet. Each finished task will be listed here with its date and role.</div>'}`;
+ ${W.log.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Role</th><th>Task</th><th>Status</th></tr></thead><tbody>${W.log.slice().sort((a,b)=>String(a.date)<String(b.date)?1:-1).slice(0,40).map(l=>`<tr><td data-l="Date">${fD(l.date)}</td><td data-l="Role">${esc(title(l.role))}</td><td data-l="Task">${esc(l.task)}</td><td data-l="Status">${pill(l.status||'In progress')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No entries yet. Each finished task will be listed here with its date and role.</div>'}
+ <h3 id="so-parties">Contract parties</h3><p class="mut">Under FIDIC 1999 (Red Book) as amended by the Particular Conditions.</p>${window.__parties||''}`;
  office();
  box.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const x=document.getElementById(a.dataset.go);x.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});x.classList.add('hit');setTimeout(()=>x.classList.remove('hit'),1600)}));
 };
