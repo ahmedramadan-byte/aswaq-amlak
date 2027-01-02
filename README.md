@@ -11,6 +11,7 @@ For information only. Not a notice, instruction, approval or determination under
   - `log`: `{"date":"2027-01-03","role":"permits-engineer","task":"Checked wayleave status for SJR","status":"Done"}`. `status` is In progress, Needs decision or Done. `role` is an id from `siteoffice.js`.
   - `queries` (to the design team): `{"no":"DQ-001","date":"2027-01-03","by":"re-civil","discipline":"Structural","drawing":"S-101 R0","query":"...","status":"Open"}`.
   - The rest of the page is read from the registers, so it updates with them.
+- **3D site office:** `office3d/` holds the room (Three.js included, MIT licence). People are at work when their role has open items in the registers; a `log` entry with status In progress or Needs decision takes priority.
 - **Programme (new baseline or update):** the activity list is inside `portal.js`; regenerate it from the new programme.
 
 Leave confidential material off this site: risk register, early warnings, BOQ rates, variations, claims and payment data.
