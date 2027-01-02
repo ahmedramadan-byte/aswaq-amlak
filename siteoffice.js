@@ -54,13 +54,21 @@ function desk(id,P,L,k){
 /* The 3D room is loaded the first time this page is opened, and kept when the page redraws. */
 let room=null,loading=null;
 const jump=id=>{const x=document.getElementById('so-'+id);if(!x)return;document.querySelectorAll('.so.hit').forEach(e=>e.classList.remove('hit'));x.classList.add('hit')};
-function office(box,states){
- const slot=box.querySelector('.o3s');if(!slot)return;
- if(room){slot.replaceChildren(room.el);room.update(states());room.resize();return}
- if(box.hidden||loading)return;
- loading=import('./office3d/stage.js').then(m=>{room=m.mount(ROLES.map(r=>({id:r.id,short:r.s,helmet:!!r.hat})),jump);window.__siteOffice()}).catch(()=>{document.querySelectorAll('.o3s,.o3k').forEach(e=>e.remove())});
+const KEY='<p class="o3k"><span><i class="w"></i>At work: has open items in the registers, with the number shown</span><span><i class="n"></i>Waving: a decision is needed</span><span><i></i>At rest: nothing open today</span>';
+const states=()=>{const P=window.__portal,L=window.__siteLive||null,W=log(L);return Object.fromEntries(ROLES.map(r=>[r.id,desk(r.id,P,L,newest(W,r.id))]))};
+const newest=(W,id)=>W.log.filter(l=>l&&l.role==id).sort((a,b)=>String(a.date)<String(b.date)?1:-1)[0];
+/* One room, shown on whichever of the two pages is open. */
+function office(){
+ const team=document.getElementById('pg-team'),site=document.getElementById('pg-site-office');
+ if(team&&!team.querySelector('.o3s')){const d=document.createElement('div');d.className='o3team';
+  d.innerHTML='<h3>Site office</h3><div class="o3s"><p>Opening the office…</p></div>'+KEY+'<span>These are work roles supported by digital assistants, not named staff. <a href="#site-office">See each role and its tasks</a></span></p><h3>Contract parties</h3>';
+  const h=team.querySelector('.ph');if(h)h.after(d)}
+ const page=[site,team].find(p=>p&&!p.hidden),slot=page&&page.querySelector('.o3s');if(!slot)return;
+ if(room){if(room.el.parentNode!==slot)slot.replaceChildren(room.el);room.update(states());room.resize();return}
+ if(loading)return;
+ loading=import('./office3d/stage.js?v=2').then(m=>{room=m.mount(ROLES.map(r=>({id:r.id,short:r.s,helmet:!!r.hat})),jump);office()}).catch(()=>{document.querySelectorAll('.o3s').forEach(e=>{e.classList.add('off');e.textContent='The 3D office needs a browser with 3D graphics (WebGL). The roles are listed on the Site office page.'})});
 }
-window.addEventListener('hashchange',()=>setTimeout(()=>{if(location.hash=='#site-office'&&!room)window.__siteOffice()},0));
+window.addEventListener('hashchange',()=>setTimeout(office,0));
 
 function log(L){const x=(L&&L.siteOffice)||{};return {log:Array.isArray(x.log)?x.log:[],q:Array.isArray(x.queries)?x.queries:[]}}
 const title=id=>(ROLES.find(r=>r.id==id)||{t:id}).t;
@@ -80,7 +88,7 @@ window.__siteOffice=()=>{
  box.innerHTML=`<header class="ph"><h2>Site office</h2><p>How the Engineer's work on the three souqs is divided, and what each role has in front of it. Figures come from this portal's own registers.</p></header>
  <p class="sonote"><b>These are work roles supported by digital assistants, not named staff.</b> The people responsible are on the <a href="#team">Team</a> page. Nothing here is a notice, instruction, approval or determination under the Contract.</p>
  <div class="o3s"><p>Opening the office…</p></div>
- <p class="o3k"><span><i class="w"></i>At work: has open items in the registers, with the number shown</span><span><i class="n"></i>Waving: a decision is needed</span><span><i></i>At rest: nothing open today</span><span>Drag to turn the room. Click a person to go closer and mark the role below.</span></p>
+ ${KEY}<span>Drag to turn the room. Click a person to go closer and mark the role below.</span></p>
  <div class="soc"><div class="top">${node('project-manager')}</div><div class="bra">${GROUPS.map(g=>`<div class="bn"><h3>${esc(g[0])}</h3>${g[1].map(node).join('')}</div>`).join('')}</div></div>
  <h3>Lead</h3>${row('project-manager')}
  ${GROUPS.map(g=>`<h3>${esc(g[0])}</h3>${g[1].map(row).join('')}`).join('')}
@@ -89,7 +97,7 @@ window.__siteOffice=()=>{
  ${W.q.length?`<div class="scroll"><table class="stack"><thead><tr>${['No.','Date','Raised by','Discipline','Drawing','Query','Status'].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${W.q.map(q=>`<tr>${[q.no,fD(q.date),title(q.by),q.discipline,q.drawing,q.query].map((c,i)=>`<td data-l="${['No.','Date','Raised by','Discipline','Drawing','Query'][i]}">${esc(c)}</td>`).join('')}<td data-l="Status">${pill(q.status||'Open')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No design queries recorded yet.</div>'}
  <h3>Work log</h3>
  ${W.log.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Role</th><th>Task</th><th>Status</th></tr></thead><tbody>${W.log.slice().sort((a,b)=>String(a.date)<String(b.date)?1:-1).slice(0,40).map(l=>`<tr><td data-l="Date">${fD(l.date)}</td><td data-l="Role">${esc(title(l.role))}</td><td data-l="Task">${esc(l.task)}</td><td data-l="Status">${pill(l.status||'In progress')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No entries yet. Each finished task will be listed here with its date and role.</div>'}`;
- office(box,()=>Object.fromEntries(ROLES.map(r=>[r.id,desk(r.id,P,L,latest(r.id))])));
+ office();
  box.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const x=document.getElementById(a.dataset.go);x.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});x.classList.add('hit');setTimeout(()=>x.classList.remove('hit'),1600)}));
 };
 window.__siteOffice();

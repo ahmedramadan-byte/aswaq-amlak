@@ -114,6 +114,7 @@ export function mount(roles, onPick) {
     items.sort((a, b) => b.y - a.y); placed = [];
     for (const a of items) {
       for (let g = 0; g < 10; g++) { const b = placed.find((q) => Math.abs(q.x - a.x) < (q.w + a.w) / 2 + 3 && a.y > q.y - q.h - 2 && a.y - a.h < q.y + 2); if (!b) break; a.y = b.y - b.h - 3; }
+      a.y = Math.max(a.y, a.h + 4);
       placed.push(a);
       a.m.label.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px) translate(-50%,-100%)`;
     }

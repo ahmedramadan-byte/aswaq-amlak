@@ -26,3 +26,4 @@
 .o3b{position:absolute;left:12px;bottom:12px;display:flex;gap:8px}.o3b button{font:600 14px Inter,sans-serif;color:#04121c;background:#f4f8fb;border:0;border-radius:6px;padding:0 14px;min-height:40px;cursor:pointer}.o3b button:hover{background:#fff}
 .o3k{display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--mut);font-size:14px;margin:10px 0 26px}.o3k i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;background:#dfe7ec}.o3k i.w{background:#2fe39a}.o3k i.n{background:#f07a13}
 @media(max-width:620px){.o3s{height:400px;min-height:0}}
+.o3s.off{height:auto;min-height:0;padding:24px;text-align:center}.o3team a{color:var(--cy)}
