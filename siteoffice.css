@@ -27,3 +27,4 @@
 .o3k{display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--mut);font-size:14px;margin:10px 0 26px}.o3k i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;background:#dfe7ec}.o3k i.w{background:#2fe39a}.o3k i.n{background:#f07a13}
 @media(max-width:620px){.o3s{height:400px;min-height:0}}
 .o3s.off{height:auto;min-height:0;padding:24px;text-align:center}.o3team a{color:var(--cy)}
+@media(max-width:620px){.o3b{gap:6px;left:8px;right:8px;flex-wrap:wrap}.o3b button{padding:0 10px;font-size:13px;min-height:38px}}

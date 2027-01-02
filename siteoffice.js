@@ -57,6 +57,21 @@ const jump=id=>{const x=document.getElementById('so-'+id);if(!x)return;document.
 const KEY='<p class="o3k"><span><i class="w"></i>At work: has open items in the registers, with the number shown</span><span><i class="n"></i>Waving: a decision is needed</span><span><i></i>At rest: nothing open today</span>';
 const states=()=>{const P=window.__portal,L=window.__siteLive||null,W=log(L);return Object.fromEntries(ROLES.map(r=>[r.id,desk(r.id,P,L,newest(W,r.id))]))};
 const newest=(W,id)=>W.log.filter(l=>l&&l.role==id).sort((a,b)=>String(a.date)<String(b.date)?1:-1)[0];
+/* The whiteboard: what is open in the registers today, in marker pen. */
+/* "Share the report; inspector to verify items": the part still to do comes last. */
+const lastPart=s=>{const p=String(s).split(';').pop().trim();return p[0].toUpperCase()+p.slice(1)};
+const openPart=s=>{const p=String(s).split(';').map(x=>x.trim());return p.find(x=>/pend|await|process/i.test(x))||p[0]};
+function board(){
+ const P=window.__portal,R=P.R(),L=window.__siteLive||null,W=log(L),t=iso(0),rows=x=>(x&&x.rows)||[];
+ const day=s=>{const d=new Date(String(s).replace(/-/g,' '));return /^\d/.test(s)&&!isNaN(d)?+d:null},now0=+new Date(t+'T00:00:00');
+ const acts=rows(R.actions).filter(r=>/^open$/i.test(r[5])&&/MEB/.test(r[3])).map(r=>{const d=day(r[4]);return {r,d,k:d!=null&&d>=now0?0:/week|month|ongoing/i.test(r[4])?1:d==null?2:3}}).sort((a,b)=>a.k-b.k||(a.d||0)-(b.d||0))
+  .map(({r,k})=>lastPart(r[2])+(k==0?', due '+r[4].replace(/-20\d\d$/,'').replace('-',' '):k==1&&!/week|month/i.test(r[2])?', '+r[4].toLowerCase():''));
+ const logd=W.log.filter(l=>/progress|need/i.test(l.status||'')).map(l=>l.task);
+ return {date:fD(t),columns:[
+  {title:'Engineer',items:[...logd,...acts]},
+  {title:'Permits',items:rows(R.permits).filter(x=>x[6]!='ok').map(x=>`${x[0]} ${x[1]}: ${openPart(x[7])}`)},
+  {title:'On site',items:(P.ACTS||[]).filter(a=>CIVIL.includes(a[3])&&a[5]<=t&&a[6]>=t).map(a=>`${a[2]}: ${a[1]}`)}]};
+}
 /* One room, shown on whichever of the two pages is open. */
 function office(){
  const team=document.getElementById('pg-team'),site=document.getElementById('pg-site-office');
@@ -64,9 +79,9 @@ function office(){
   d.innerHTML='<h3>Site office</h3><div class="o3s"><p>Opening the office…</p></div>'+KEY+'<span>These are work roles supported by digital assistants, not named staff. <a href="#site-office">See each role and its tasks</a></span></p><h3>Contract parties</h3>';
   const h=team.querySelector('.ph');if(h)h.after(d)}
  const page=[site,team].find(p=>p&&!p.hidden),slot=page&&page.querySelector('.o3s');if(!slot)return;
- if(room){if(room.el.parentNode!==slot)slot.replaceChildren(room.el);room.update(states());room.resize();return}
+ if(room){if(room.el.parentNode!==slot)slot.replaceChildren(room.el);room.update(states());room.board(board());room.resize();return}
  if(loading)return;
- loading=import('./office3d/stage.js?v=2').then(m=>{room=m.mount(ROLES.map(r=>({id:r.id,short:r.s,helmet:!!r.hat})),jump);office()}).catch(()=>{document.querySelectorAll('.o3s').forEach(e=>{e.classList.add('off');e.textContent='The 3D office needs a browser with 3D graphics (WebGL). The roles are listed on the Site office page.'})});
+ loading=import('./office3d/stage.js?v=4').then(m=>{room=m.mount(ROLES.map(r=>({id:r.id,short:r.s,helmet:!!r.hat})),jump);office()}).catch(()=>{document.querySelectorAll('.o3s').forEach(e=>{e.classList.add('off');e.textContent='The 3D office needs a browser with 3D graphics (WebGL). The roles are listed on the Site office page.'})});
 }
 window.addEventListener('hashchange',()=>setTimeout(office,0));
 
@@ -88,7 +103,7 @@ window.__siteOffice=()=>{
  box.innerHTML=`<header class="ph"><h2>Site office</h2><p>How the Engineer's work on the three souqs is divided, and what each role has in front of it. Figures come from this portal's own registers.</p></header>
  <p class="sonote"><b>These are work roles supported by digital assistants, not named staff.</b> The people responsible are on the <a href="#team">Team</a> page. Nothing here is a notice, instruction, approval or determination under the Contract.</p>
  <div class="o3s"><p>Opening the office…</p></div>
- ${KEY}<span>Drag to turn the room. Click a person to go closer and mark the role below.</span></p>
+ ${KEY}<span>Drag to turn the room. Click a person, a render or the whiteboard to go closer.</span></p>
  <div class="soc"><div class="top">${node('project-manager')}</div><div class="bra">${GROUPS.map(g=>`<div class="bn"><h3>${esc(g[0])}</h3>${g[1].map(node).join('')}</div>`).join('')}</div></div>
  <h3>Lead</h3>${row('project-manager')}
  ${GROUPS.map(g=>`<h3>${esc(g[0])}</h3>${g[1].map(row).join('')}`).join('')}

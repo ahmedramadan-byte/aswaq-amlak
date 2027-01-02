@@ -287,12 +287,12 @@ function buildShell(rows, tex, offices) {
   const count = Math.max(2, Math.floor(D / 3.4));
   for (let i = 0; i < count; i++) {
     const z = z0 + (D / count) * (i + .5);
-    const w = buildWindow(tex.sky); w.position.set(-(z - cz), 1.85, 0); left.add(w);
-    const w2 = buildWindow(tex.sky); w2.position.set(z - cz, 1.85, 0); right.add(w2);
+    if (!offices.plainWalls) { const w = buildWindow(tex.sky); w.position.set(-(z - cz), 1.85, 0); left.add(w); }
+    if (!offices.plainWalls || i !== count >> 1) { const w2 = buildWindow(tex.sky); w2.position.set(z - cz, 1.85, 0); right.add(w2); }
     const s = new THREE.Shape([[.5, -1.1], [3.6, -.6], [3.6, 1.7], [.5, 1.2]].map(([a, b]) => new THREE.Vector2(a, -b)));
     const sun = new THREE.Mesh(new THREE.ShapeGeometry(s), patch);
     sun.rotation.x = -Math.PI / 2; sun.position.set(x0, .012, z);
-    g.add(sun);
+    if (!offices.plainWalls) g.add(sun);
   }
   // Whiteboard
   const board = new THREE.Group();
@@ -302,7 +302,7 @@ function buildShell(rows, tex, offices) {
   board.add(face, box(1.2, .04, .12, mat('#c4ccce'), 0, -.9, .1));
   ['#2c6fb0', '#2e8b62', '#b8404a'].forEach((c, i) => board.add(box(.14, .03, .03, mat(c), -.3 + i * .22, -.86, .1)));
   board.position.set(offices.filter((o) => (o.block === 'back') === offices.hasBack).pop().x - cx, 1.72, 0);
-  wallBack.add(board);
+  if (!offices.plainWalls) wallBack.add(board);
 
   for (const o of offices) {
     const back = o.block === 'back', x = o.x, tint = mat(o.color), w = o.cols * PITCH;
@@ -324,7 +324,7 @@ function buildShell(rows, tex, offices) {
       g.add(pane, box(.07, .05, L, mat(WHITE), px, 1.85, mid), box(.07, .07, L, mat(WHITE), px, .035, mid));
       for (let k = 0; k <= n; k++) g.add(box(.07, 1.85, .06, mat(WHITE), px, .93, zStart + (L / n) * k));
     }
-    if (!back && offices.hasBack) continue;
+    if ((!back && offices.hasBack) || offices.plainWalls) continue;
     if (!back && o.cols > 1) for (const s of [-1, 1]) { const win = buildWindow(tex.sky, 1.9); win.position.set(x + s * 3.5 - cx, 1.62, 0); wallBack.add(win); }
     // Design departments have the back wall: a sign, windows and a piece of their work
     const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.7, .46), new THREE.MeshBasicMaterial({ map: signTexture(o, 8) }));
@@ -348,7 +348,7 @@ function buildShell(rows, tex, offices) {
   wallBack.add(shelf);
 
   // Plants that follow the room's corners
-  g.add(plant(1.25, x0 + .7, 0, z0 + .7), plant(1.1, x0 + .65, 0, z1 - .7), plant(1.2, 4.9 + coffeeShift(offices), 0, z0 + .65), plant(1.15, x1 - .7, 0, z1 - .7));
+  g.add(plant(1.25, x0 + .7, 0, z0 + .7), plant(1.1, x0 + .65, 0, z1 - .7), plant(1.2, 4.9 + coffeeShift(offices) + (offices.plainWalls ? 1.85 : 0), 0, z0 + .65), plant(1.15, x1 - .7, 0, z1 - .7));
   bake(g, walls);
   for (const w of walls) { bake(w); w.children.forEach((c) => { c.castShadow = false; }); }
   g.userData = { walls, z1, cx, cz, W, D };

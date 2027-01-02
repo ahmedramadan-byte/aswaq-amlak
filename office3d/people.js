@@ -1,6 +1,6 @@
 // The people: a small jointed figure, a set of poses, and walking.
 import * as THREE from './vendor/three.module.js';
-import { mat, ball, cyl, slab, paint, bake, CORRIDOR_Z, COFFEE_SPOTS } from './office.js';
+import { mat, ball, cyl, slab, paint, bake, CORRIDOR_Z, COFFEE_SPOTS } from './room.js';
 
 // No orange here: that colour is reserved for "Needs you".
 const SHIRTS = ['#3c6e9c', '#8a4b5d', '#4f8f74', '#6b5b95', '#c2a24a', '#2f7f8c', '#a06a8c', '#56707f', '#7c8f45'];
