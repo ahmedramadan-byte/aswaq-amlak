@@ -8,8 +8,8 @@ const R={...B};let DIARY=[],NEWS=[]; /* registers in use: db overrides baseline 
 let db=null,assets=null,live=false;
 window.__portal={R:()=>R,ACTS,DIARY:()=>DIARY,NEWS:()=>NEWS,PH:()=>PH,db:()=>db,assets:()=>assets};
 const STATIC=typeof window.__STATIC=='string';
-const VIEWS=['dashboard','programme','site-diary','correspondence','drawings','meetings','permits','photos','team'].concat(STATIC?[]:['update']);
-const NAMES={dashboard:'Dashboard',programme:'Programme','site-diary':'Site diary',correspondence:'Correspondence',drawings:'Drawings',meetings:'Meetings & actions',permits:'Permits',photos:'Photos',team:'Team',update:'Update'};
+const VIEWS=['dashboard','programme','site-diary','correspondence','drawings','meetings','permits','photos','site-office','team'].concat(STATIC?[]:['update']);
+const NAMES={dashboard:'Dashboard',programme:'Programme','site-diary':'Site diary',correspondence:'Correspondence',drawings:'Drawings',meetings:'Meetings & actions',permits:'Permits',photos:'Photos','site-office':'Site office',team:'Team',update:'Update'};
 $('nav').innerHTML='<a class="brand" href="#dashboard">ASWAQ <span>ASW0061</span></a><div class="links">'+VIEWS.map(v=>`<a href="#${v}" data-v="${v}">${NAMES[v]}</a>`).join('')+'</div><span class="dbs" id="dbs">Baseline data</span>';
 function route(){
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'dashboard';
@@ -206,18 +206,19 @@ function rUpd(){
 }
 function rNewsList(){const ul=$('nl');if(!ul)return;ul.innerHTML=NEWS.map(n=>`<li><span>${fD(n.date)} · ${esc(n.text)}</span><button type="button" data-id="${esc(n.id)}" aria-label="Remove headline">Remove</button></li>`).join('');
  ul.querySelectorAll('button').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{await db.doc('news/'+b.dataset.id).delete()}catch(e){b.disabled=false}}))}
-function all(){rProg();rDiary();rLetters();rDrw();rMeet();rPerm();rPhotos();rTeam();rUpd();}
+const rSite=()=>{if(window.__siteOffice)window.__siteOffice()};
+function all(){rProg();rDiary();rLetters();rDrw();rMeet();rPerm();rSite();rPhotos();rTeam();rUpd();}
 all();route();
 /* ---------- static site (GitHub Pages): data/live.json ---------- */
 if(STATIC){setTimeout(()=>window.__board&&window.__board.live(false,null),0);$('dbs').textContent='Updated '+window.__STATIC;
- fetch('data/live.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!='object')return;
+ fetch('data/live.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!='object')return;window.__siteLive=j;
   if(j.updated)$('dbs').textContent='Updated '+String(j.updated);
   if(j.progress&&window.__wrLive)window.__wrLive(j.progress);
   if(window.__board){if(j.progress)window.__board.progress(j.progress);if(j.kpis)window.__board.kpis(j.kpis);if(j.video)window.__board.video(j.video)}
   if(Array.isArray(j.news)){NEWS=j.news.filter(n=>n&&n.text);if(window.__wrNews)window.__wrNews(NEWS.map(n=>String(n.text)))}
   if(Array.isArray(j.diary)){DIARY=j.diary.filter(d=>d&&d.date);rDiary();if(window.__wrSite)window.__wrSite()}
   if(Array.isArray(j.photos)){PH=j.photos.filter(p=>p&&p.file).map(p=>({...p,id:'',url:''}));rPhotos();if(window.__wrPhotos)window.__wrPhotos(PH)}
-  if(j.registers&&typeof j.registers=='object'){for(const k of ['letters','transmittals','meetings','actions','permits']){const v=j.registers[k];if(v&&Array.isArray(v.rows))R[k]={...v,rows:v.rows.filter(Array.isArray)}}rLetters();rDrw();rMeet();rPerm();if(window.__wrSite)window.__wrSite()}
+  if(j.registers&&typeof j.registers=='object'){for(const k of ['letters','transmittals','meetings','actions','permits']){const v=j.registers[k];if(v&&Array.isArray(v.rows))R[k]={...v,rows:v.rows.filter(Array.isArray)}}rLetters();rDrw();rMeet();rPerm();rSite();if(window.__wrSite)window.__wrSite()}
  }).catch(()=>{});
 }
 
@@ -237,6 +238,6 @@ if(STATIC){setTimeout(()=>window.__board&&window.__board.live(false,null),0);$('
  try{db.collection('news').onSnapshot(s=>{NEWS=snapDocs(s).filter(n=>n&&n.text).sort((a,b)=>(a.id||'')<(b.id||'')?1:-1);if(window.__wrNews)window.__wrNews(NEWS.map(n=>n.text));rNewsList()},()=>{})}catch(e){}
  try{db.collection('diary').onSnapshot(s=>{DIARY=snapDocs(s).filter(d=>d&&d.date);rDiary();const d=DIARY.slice().sort((a,b)=>a.date<b.date?1:-1)[0];if(d&&window.__wrSite)window.__wrSite(d)},()=>{})}catch(e){}
  try{db.collection('photos').onSnapshot(s=>{PH=snapDocs(s).filter(p=>p&&p.id);rPhotos();if(window.__wrPhotos)window.__wrPhotos(PH)},()=>{})}catch(e){}
- try{db.collection('reg').onSnapshot(s=>{(s.docs||[]).forEach(d=>{const v=d.data();const k=(v&&v.key)||d.id||(d.ref&&d.ref.id);if(k&&v&&Array.isArray(v.rows))R[k]={...v,rows:v.rows.map(r=>Array.isArray(r)?r:(r&&Array.isArray(r.c)?r.c:[])).filter(r=>r.length)}});rLetters();rDrw();rMeet();rPerm()},()=>{})}catch(e){}
+ try{db.collection('reg').onSnapshot(s=>{(s.docs||[]).forEach(d=>{const v=d.data();const k=(v&&v.key)||d.id||(d.ref&&d.ref.id);if(k&&v&&Array.isArray(v.rows))R[k]={...v,rows:v.rows.map(r=>Array.isArray(r)?r:(r&&Array.isArray(r.c)?r.c:[])).filter(r=>r.length)}});rLetters();rDrw();rMeet();rPerm();rSite()},()=>{})}catch(e){}
 })();
 }

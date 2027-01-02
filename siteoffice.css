@@ -1,0 +1,19 @@
+.sonote{border:1px solid #1b6b8a;background:#0b2230;color:#cfe9f5;border-radius:8px;padding:10px 14px;margin:0 0 20px}
+#pg-site-office a{color:var(--cy)}
+.soc{display:grid;justify-items:center}
+.soc .top{position:relative;padding-bottom:22px}.soc .top::after{content:"";position:absolute;left:50%;bottom:0;height:22px;border-left:2px solid #2a3a52}
+.bra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;border-top:2px solid #2a3a52;padding-top:16px}
+.bn{background:#0b121e;border:1px solid var(--ln);border-radius:8px;padding:12px 14px;display:grid;gap:6px;align-content:start}
+.pg .bn h3{margin:0 0 4px;font-size:19px}
+#pg-site-office .nd{display:block;color:var(--ink);background:#132036;border:1px solid #2a3a52;border-radius:6px;padding:8px 12px;text-decoration:none;font-weight:500}
+#pg-site-office .nd:hover{border-color:var(--cy)}
+#pg-site-office .top .nd{background:var(--cy);color:#04121c;font-weight:600;padding:10px 26px}
+.so{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.7fr);gap:6px 24px;border-top:1px solid var(--ln);padding:14px 10px;transition:background .5s}
+.so.hit{background:#12304a}
+.so header{grid-column:1/-1;display:flex;gap:10px;align-items:center}.so h4{margin:0;font:600 20px/1.2 "Barlow Condensed",sans-serif}
+.so ul{margin:2px 0 0;padding-left:18px;font-size:14px}.so li{margin:2px 0}.so p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.sl{font-size:13px;font-weight:500;color:var(--mut)}.pg .nw small{display:inline;color:var(--mut)}
+.flow{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.flow li{position:relative;background:#0b121e;border:1px solid var(--ln);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--mut)}.flow b{display:block;color:var(--ink)}
+.flow li+li::before{content:"";position:absolute;left:-16px;top:50%;width:8px;height:8px;border:solid var(--cy);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+@media(max-width:760px){.bra,.so,.flow{grid-template-columns:1fr}.flow{gap:18px}.flow li+li::before{left:50%;top:-14px;transform:translateX(-50%) rotate(135deg)}}
